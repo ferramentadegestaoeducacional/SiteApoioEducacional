@@ -6,7 +6,7 @@
   <title>Portal de Apoio — Censo Escolar & Gestão Educacional</title>
   <link rel="icon" href="./logo-portal.png" type="image/png">
 
-  <!-- Configuração PWA para instalar como aplicativo -->
+  <!-- Configuração PWA (Instalar na Tela Inicial) -->
   <link rel="manifest" href="./manifest.json">
   <meta name="theme-color" content="#0F294A">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -51,7 +51,7 @@
       color: #FFFFFF;
       position: relative;
       overflow: hidden;
-      padding: 40px 24px 48px;
+      padding: 20px 24px 48px;
       border-bottom: 3px solid var(--gold-accent);
       text-align: center;
     }
@@ -78,6 +78,44 @@
       border: 1.5px solid var(--gold-soft);
       border-radius: 50%;
       pointer-events: none;
+    }
+
+    .top-nav {
+      max-width: 1140px;
+      margin: 0 auto 24px;
+      display: flex;
+      justify-content: flex-end;
+      position: relative;
+      z-index: 3;
+    }
+
+    .btn-instalar-app {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.1);
+      color: #F8FAFC;
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      border-radius: 999px;
+      padding: 7px 16px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      backdrop-filter: blur(4px);
+      transition: all 0.2s ease;
+    }
+
+    .btn-instalar-app:hover {
+      background: rgba(212, 175, 55, 0.2);
+      border-color: var(--gold-accent);
+      transform: translateY(-1px);
+    }
+
+    .btn-instalar-app svg {
+      width: 16px;
+      height: 16px;
+      color: var(--gold-accent);
     }
 
     .hero-content {
@@ -127,10 +165,110 @@
       width: 100%;
       max-width: 1140px;
       margin: 0 auto;
-      padding: 40px 24px 64px;
+      padding: 32px 24px 64px;
       flex: 1;
     }
 
+    /* ================= FAIXA DE PRAZOS DINÂMICA ================= */
+    .status-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 16px 22px;
+      border-radius: 14px;
+      margin-bottom: 32px;
+      border: 1px solid #CBD5E1;
+      background-color: #FFFFFF;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+      transition: all 0.2s ease;
+    }
+
+    .status-banner.aberto {
+      background-color: #ECFDF5;
+      border-color: #A7F3D0;
+      color: #065F46;
+    }
+
+    .status-banner.urgente {
+      background-color: #FFFBEB;
+      border-color: #FDE68A;
+      color: #92400E;
+    }
+
+    .status-banner.proximo {
+      background-color: #EFF6FF;
+      border-color: #BFDBFE;
+      color: #1E40AF;
+    }
+
+    .status-info {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex: 1;
+    }
+
+    .status-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      background-color: currentColor;
+      position: relative;
+    }
+
+    .status-banner.aberto .status-dot::after,
+    .status-banner.urgente .status-dot::after {
+      content: "";
+      position: absolute;
+      inset: -4px;
+      border-radius: 50%;
+      border: 2px solid currentColor;
+      animation: pulseRing 1.8s infinite;
+    }
+
+    @keyframes pulseRing {
+      0% { transform: scale(0.8); opacity: 0.9; }
+      100% { transform: scale(1.7); opacity: 0; }
+    }
+
+    .status-textos {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .status-titulo {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.96rem;
+      font-weight: 700;
+    }
+
+    .status-sub {
+      font-size: 0.85rem;
+      opacity: 0.9;
+    }
+
+    .btn-ver-cronograma {
+      background-color: var(--navy-main);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 10px;
+      padding: 9px 16px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.2s ease;
+    }
+
+    .btn-ver-cronograma:hover {
+      background-color: var(--navy-light);
+    }
+
+    /* ================= GRADE DE CARTÕES ================= */
     .section-header {
       margin-bottom: 24px;
     }
@@ -145,14 +283,12 @@
       border-bottom: 3px solid var(--gold-accent);
     }
 
-    /* Grade: 2 colunas no computador, 1 no celular */
     .cards-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 20px;
     }
 
-    /* ================= CARTÃO ================= */
     .card-item {
       display: flex;
       align-items: center;
@@ -179,6 +315,7 @@
       text-decoration: none;
       flex: 1;
       min-width: 0;
+      cursor: pointer;
     }
 
     .card-icone {
@@ -219,7 +356,6 @@
       line-height: 1.4;
     }
 
-    /* Ações à direita (Botão QR Code + Seta) */
     .card-acoes {
       display: flex;
       align-items: center;
@@ -267,7 +403,7 @@
       transform: translateX(3px);
     }
 
-    /* ================= MODAL DE QR CODE AMPLIADO ================= */
+    /* ================= MODAIS ================= */
     .modal-overlay {
       position: fixed;
       inset: 0;
@@ -287,13 +423,20 @@
     .modal-box {
       background-color: #FFFFFF;
       border-radius: 20px;
-      max-width: 380px;
+      max-width: 420px;
       width: 100%;
       padding: 28px 24px;
       text-align: center;
       position: relative;
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
       animation: modalFadeIn 0.2s ease-out;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .modal-box.modal-largo {
+      max-width: 680px;
+      text-align: left;
     }
 
     @keyframes modalFadeIn {
@@ -307,11 +450,11 @@
       right: 16px;
       background: #F1F5F9;
       border: none;
-      width: 32px;
-      height: 32px;
+      width: 34px;
+      height: 34px;
       border-radius: 50%;
       color: #475569;
-      font-size: 1.1rem;
+      font-size: 1.2rem;
       cursor: pointer;
       display: flex;
       align-items: center;
@@ -324,7 +467,7 @@
     }
 
     .modal-tag {
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.05em;
@@ -334,7 +477,7 @@
 
     .modal-titulo {
       font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 1.2rem;
+      font-size: 1.25rem;
       font-weight: 700;
       color: var(--text-primary);
       margin-bottom: 18px;
@@ -361,12 +504,174 @@
       margin-bottom: 20px;
     }
 
+    /* Abas e Lista do Cronograma */
+    .anos-tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    .ano-tab {
+      padding: 8px 16px;
+      border-radius: 10px;
+      border: 1px solid #E2E8F0;
+      background: #F8FAFC;
+      color: #475569;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .ano-tab.ativo {
+      background: var(--navy-main);
+      color: #FFFFFF;
+      border-color: var(--navy-main);
+    }
+
+    .timeline-lista {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .timeline-item {
+      border: 1px solid #E2E8F0;
+      border-radius: 14px;
+      padding: 16px;
+      background: #FFFFFF;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .timeline-item.destaque-atual {
+      border-color: #10B981;
+      background: #F0FDF4;
+    }
+
+    .timeline-item.destaque-proxima {
+      border-color: #3B82F6;
+      background: #EFF6FF;
+    }
+
+    .timeline-topo {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .timeline-data {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--navy-main);
+    }
+
+    .badge-etapa {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .badge-concluida {
+      background: #F1F5F9;
+      color: #64748B;
+    }
+
+    .badge-andamento {
+      background: #D1FAE5;
+      color: #065F46;
+    }
+
+    .badge-proxima {
+      background: #DBEAFE;
+      color: #1E40AF;
+    }
+
+    .badge-programada {
+      background: #FEF3C7;
+      color: #92400E;
+    }
+
+    .timeline-etapa-nome {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      color: #0F172A;
+    }
+
+    .timeline-desc {
+      font-size: 0.85rem;
+      color: #475569;
+      line-height: 1.45;
+    }
+
+    .btn-agenda {
+      align-self: flex-start;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 4px;
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid #CBD5E1;
+      background: #FFFFFF;
+      color: var(--navy-main);
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+
+    .btn-agenda:hover {
+      background: var(--navy-main);
+      color: #FFFFFF;
+      border-color: var(--navy-main);
+    }
+
+    /* Estilos específicos do Modal de Instalação */
+    .install-steps {
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    .install-card {
+      background-color: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+
+    .install-card h4 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--navy-main);
+      margin-bottom: 6px;
+    }
+
+    .install-card ol {
+      padding-left: 18px;
+      font-size: 0.84rem;
+      color: #475569;
+      line-height: 1.5;
+    }
+
     .btn-modal-fechar {
       background-color: var(--navy-main);
       color: #FFFFFF;
       border: none;
       border-radius: 10px;
-      padding: 10px 28px;
+      padding: 11px 28px;
       font-family: 'Inter', sans-serif;
       font-size: 0.9rem;
       font-weight: 600;
@@ -414,7 +719,16 @@
     /* ================= RESPONSIVIDADE ================= */
     @media (max-width: 820px) {
       .cards-grid {
-        grid-template-columns: 1fr; /* 1 coluna no celular e tablets menores */
+        grid-template-columns: 1fr;
+      }
+
+      .status-banner {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .btn-ver-cronograma {
+        width: 100%;
       }
     }
 
@@ -429,7 +743,7 @@
       }
 
       .btn-qr span {
-        display: none; /* Mostra só o ícone do QR em telas muito estreitas */
+        display: none;
       }
     }
   </style>
@@ -438,6 +752,13 @@
 
   <!-- CABEÇALHO -->
   <header class="hero-header">
+    <div class="top-nav">
+      <button type="button" class="btn-instalar-app" onclick="abrirModal('modal-instalar')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+        Instalar App
+      </button>
+    </div>
+
     <div class="hero-content">
       <div class="logo-card">
         <img src="./logo-portal.png" alt="Portal de Apoio — Censo Escolar & Gestão Educacional">
@@ -449,6 +770,19 @@
 
   <!-- CONTEÚDO PRINCIPAL -->
   <main class="main-container">
+
+    <!-- Faixa de prazos dinâmica (lida da planilha Google) -->
+    <div id="faixa-prazos" class="status-banner">
+      <div class="status-info">
+        <span class="status-dot"></span>
+        <div class="status-textos">
+          <span id="status-titulo" class="status-titulo">Carregando cronograma do Censo Escolar...</span>
+          <span id="status-sub" class="status-sub">Sincronizando datas com a planilha oficial</span>
+        </div>
+      </div>
+      <button type="button" class="btn-ver-cronograma" onclick="abrirModalCronograma()">Ver Cronograma Completo</button>
+    </div>
+
     <div class="section-header">
       <h2>Acesso Rápido</h2>
     </div>
@@ -456,17 +790,57 @@
     <div id="grade-cartoes" class="cards-grid"></div>
   </main>
 
-  <!-- MODAL DE QR CODE AMPLIADO -->
-  <div id="modal-qr" class="modal-overlay" onclick="fecharModalFora(event)">
+  <!-- MODAL: QR CODE AMPLIADO -->
+  <div id="modal-qr" class="modal-overlay" onclick="fecharModaisFora(event)">
     <div class="modal-box">
-      <button type="button" class="modal-fechar-x" onclick="fecharModal()" aria-label="Fechar">×</button>
+      <button type="button" class="modal-fechar-x" onclick="fecharModais()" aria-label="Fechar">×</button>
       <div class="modal-tag">Acesso via QR Code</div>
       <h3 id="modal-titulo" class="modal-titulo">Título do Cartão</h3>
       <div class="modal-qr-wrapper">
         <img id="modal-qr-img" src="" alt="QR Code de Acesso">
       </div>
       <p class="modal-ajuda">Aponte a câmera do celular para acessar</p>
-      <button type="button" class="btn-modal-fechar" onclick="fecharModal()">Fechar</button>
+      <button type="button" class="btn-modal-fechar" onclick="fecharModais()">Fechar</button>
+    </div>
+  </div>
+
+  <!-- MODAL: CRONOGRAMA -->
+  <div id="modal-cronograma" class="modal-overlay" onclick="fecharModaisFora(event)">
+    <div class="modal-box modal-largo">
+      <button type="button" class="modal-fechar-x" onclick="fecharModais()" aria-label="Fechar">×</button>
+      <div class="modal-tag">Calendário Oficial</div>
+      <h3 class="modal-titulo">Cronograma do Censo Escolar</h3>
+      <div id="abas-anos" class="anos-tabs"></div>
+      <div id="lista-etapas-cronograma" class="timeline-lista"></div>
+      <button type="button" class="btn-modal-fechar" onclick="fecharModais()">Fechar Cronograma</button>
+    </div>
+  </div>
+
+  <!-- MODAL: INSTALAR COMO APLICATIVO -->
+  <div id="modal-instalar" class="modal-overlay" onclick="fecharModaisFora(event)">
+    <div class="modal-box">
+      <button type="button" class="modal-fechar-x" onclick="fecharModais()" aria-label="Fechar">×</button>
+      <div class="modal-tag">Atalho na Tela Inicial</div>
+      <h3 class="modal-titulo">Instalar Portal como Aplicativo</h3>
+      <div class="install-steps">
+        <div class="install-card">
+          <h4>📱 Android (Google Chrome)</h4>
+          <ol>
+            <li>Toque nos três pontinhos (⋮) no canto superior direito.</li>
+            <li>Selecione "Adicionar à tela inicial" ou "Instalar aplicativo".</li>
+            <li>Confirme tocando em Instalar.</li>
+          </ol>
+        </div>
+        <div class="install-card">
+          <h4>🍎 iPhone / iPad (Safari)</h4>
+          <ol>
+            <li>Toque no ícone de Compartilhar (quadrado com seta para cima) na barra inferior.</li>
+            <li>Role e toque em "Adicionar à Tela de Início".</li>
+            <li>Toque em Adicionar no canto superior direito.</li>
+          </ol>
+        </div>
+      </div>
+      <button type="button" class="btn-modal-fechar" onclick="fecharModais()">Entendi</button>
     </div>
   </div>
 
@@ -486,32 +860,35 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 
   <!-- SCRIPT DE CONFIGURAÇÃO E RENDERIZAÇÃO -->
   <script>
+    // =========================================================================
+    // 1. CONFIGURAÇÃO DOS CARTÕES (EDITE SEUS LINKS AQUI)
+    // =========================================================================
     const CONFIG_CARTOES = [
       {
         titulo: "Questionário da Escola",
         subtitulo: "Acesse o formulário",
-        link: "https://ferramentadegestaoeducacional.github.io/Questionarioescola/", // <-- Substitua pelo link real
+        link: "https://ferramentadegestaoeducacional.github.io/Questionarioescola/",
         exibirBotaoQr: true,
         icone: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="8" y1="13" x2="14" y2="13"></line><line x1="8" y1="17" x2="16" y2="17"></line></svg>`
       },
       {
         titulo: "Questionário Aluno(a) AEE",
         subtitulo: "Acesse o formulário",
-        link: "https://ferramentadegestaoeducacional.github.io/QuestionarioAEE/", // <-- Substitua pelo link real
+        link: "https://ferramentadegestaoeducacional.github.io/QuestionarioAEE/",
         exibirBotaoQr: true,
         icone: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>`
       },
       {
         titulo: "Gestão Educacional",
         subtitulo: "Painel de ferramentas e documentos",
-        link: "https://ferramentadegestaoeducacional.github.io/Gestaoescolar/", // <-- Substitua pelo link real
+        link: "https://ferramentadegestaoeducacional.github.io/Gestaoescolar/",
         exibirBotaoQr: true,
         icone: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg>`
       },
       {
         titulo: "Simulador FUNDEB",
         subtitulo: "Simulação de repasses e recursos",
-        link: "https://ferramentadegestaoeducacional.github.io/Fundeb_/", // <-- Substitua pelo link real
+        link: "https://ferramentadegestaoeducacional.github.io/Fundeb_/",
         exibirBotaoQr: true,
         icone: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"></rect><line x1="8" y1="6" x2="16" y2="6"></line><line x1="16" y1="14" x2="16" y2="18"></line><path d="M16 10h.01"></path><path d="M12 10h.01"></path><path d="M8 10h.01"></path><path d="M12 14h.01"></path><path d="M8 14h.01"></path><path d="M12 18h.01"></path><path d="M8 18h.01"></path></svg>`
       },
@@ -525,8 +902,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       {
         titulo: "Calendário Escolar",
         subtitulo: "Cronograma e prazos do Censo",
-        link: "https://SEU-LINK-CALENDARIO.com", // <-- Substitua pelo link real
-        exibirBotaoQr: true,
+        link: "#cronograma",
+        abrirModalCronograma: true,
+        exibirBotaoQr: false,
         icone: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>`
       },
       {
@@ -538,6 +916,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       }
     ];
 
+    // Renderizar Cartões
     const grade = document.getElementById("grade-cartoes");
     const iconeQrMini = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>`;
 
@@ -546,9 +925,13 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         ? `<button type="button" class="btn-qr" onclick="abrirQrCode(${index})" title="Gerar QR Code para celular">${iconeQrMini}<span>QR Code</span></button>`
         : '';
 
+      const linkProps = item.abrirModalCronograma
+        ? `href="javascript:void(0)" onclick="abrirModalCronograma()"`
+        : `href="${item.link}" target="_blank" rel="noopener noreferrer"`;
+
       grade.innerHTML += `
         <div class="card-item">
-          <a href="${item.link}" target="_blank" rel="noopener noreferrer" class="card-link-area">
+          <a ${linkProps} class="card-link-area">
             <div class="card-icone">${item.icone}</div>
             <div class="card-textos">
               <h3>${item.titulo}</h3>
@@ -557,7 +940,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
           </a>
           <div class="card-acoes">
             ${botaoQrHtml}
-            <a href="${item.link}" target="_blank" rel="noopener noreferrer" class="card-seta" aria-label="Acessar ${item.titulo}">
+            <a ${linkProps} class="card-seta" aria-label="Acessar ${item.titulo}">
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                 <polyline points="9 18 15 12 9 6"></polyline>
               </svg>
@@ -567,12 +950,234 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       `;
     });
 
-    // Funções do Modal de QR Code
-    const modal = document.getElementById("modal-qr");
-    const modalTitulo = document.getElementById("modal-titulo");
-    const modalQrImg = document.getElementById("modal-qr-img");
+    // =========================================================================
+    // 2. MOTOR DE IMPORTAÇÃO ONLINE VIA GOOGLE SHEETS (CSV)
+    // =========================================================================
+    // Cole abaixo o link gerado em: Arquivo > Compartilhar > Publicar na web (.csv)
+    const URL_PLANILHA_CSV = "COLE_AQUI_O_LINK_CSV_DA_SUA_PLANILHA";
 
-    // Gera o QR Code localmente (SVG) a partir do link do cartão
+    let DADOS_CRONOGRAMA = {};
+    let ANO_SELECIONADO = "";
+
+    function parseDataBR(dataStr) {
+      const limpa = dataStr.trim();
+      if (limpa.includes("/")) {
+        const [dia, mes, ano] = limpa.split("/").map(Number);
+        return new Date(ano, mes - 1, dia, 0, 0, 0);
+      }
+      const [ano, mes, dia] = limpa.split("-").map(Number);
+      return new Date(ano, mes - 1, dia, 0, 0, 0);
+    }
+
+    function formatarDataBR(dataStr) {
+      const d = parseDataBR(dataStr);
+      const dia = String(d.getDate()).padStart(2, "0");
+      const mes = String(d.getMonth() + 1).padStart(2, "0");
+      const ano = d.getFullYear();
+      return `${dia}/${mes}/${ano}`;
+    }
+
+    function calcularDiferencaDias(dataAlvo, dataBase) {
+      const umDia = 1000 * 60 * 60 * 24;
+      return Math.round((dataAlvo - dataBase) / umDia);
+    }
+
+    function parseLinhaCSV(linha) {
+      const resultado = [];
+      let atual = "";
+      let dentroAspas = false;
+      for (let i = 0; i < linha.length; i++) {
+        const char = linha[i];
+        if (char === '"') {
+          dentroAspas = !dentroAspas;
+        } else if (char === "," && !dentroAspas) {
+          resultado.push(atual.trim());
+          atual = "";
+        } else {
+          atual += char;
+        }
+      }
+      resultado.push(atual.trim());
+      return resultado;
+    }
+
+    async function carregarCronograma() {
+      try {
+        if (!URL_PLANILHA_CSV || URL_PLANILHA_CSV.includes("COLE_AQUI")) {
+          throw new Error("Link CSV ainda não configurado");
+        }
+        const resposta = await fetch(URL_PLANILHA_CSV);
+        if (!resposta.ok) throw new Error("Erro ao acessar a planilha");
+        const textoCSV = await resposta.text();
+        const linhas = textoCSV.split(/\r?\n/).filter(l => l.trim() !== "");
+
+        DADOS_CRONOGRAMA = {};
+        for (let i = 1; i < linhas.length; i++) {
+          const colunas = parseLinhaCSV(linhas[i]);
+          if (colunas.length < 4) continue;
+          const [ano, etapa, inicio, fim, descricao] = colunas;
+          if (!ano || !etapa || !inicio || !fim) continue;
+          if (!DADOS_CRONOGRAMA[ano]) {
+            DADOS_CRONOGRAMA[ano] = [];
+          }
+          DADOS_CRONOGRAMA[ano].push({
+            etapa: etapa,
+            inicio: inicio,
+            fim: fim,
+            descricao: descricao || ""
+          });
+        }
+        atualizarFaixaDePrazos();
+      } catch (erro) {
+        document.getElementById("status-titulo").textContent = "Cronograma do Censo Escolar";
+        document.getElementById("status-sub").textContent = "Configure o link CSV da sua planilha Google para exibir os prazos automáticos.";
+      }
+    }
+
+    function atualizarFaixaDePrazos() {
+      const hoje = new Date();
+      hoje.setHours(0, 0, 0, 0);
+
+      const todasEtapas = [];
+      Object.keys(DADOS_CRONOGRAMA).forEach(ano => {
+        DADOS_CRONOGRAMA[ano].forEach(etapa => {
+          todasEtapas.push({ ...etapa, anoCenso: ano });
+        });
+      });
+      todasEtapas.sort((a, b) => parseDataBR(a.inicio) - parseDataBR(b.inicio));
+
+      const banner = document.getElementById("faixa-prazos");
+      const tituloEl = document.getElementById("status-titulo");
+      const subEl = document.getElementById("status-sub");
+
+      const etapaAberta = todasEtapas.find(e => {
+        const ini = parseDataBR(e.inicio);
+        const fim = parseDataBR(e.fim);
+        return hoje >= ini && hoje <= fim;
+      });
+
+      if (etapaAberta) {
+        ANO_SELECIONADO = etapaAberta.anoCenso;
+        const diasRestantes = calcularDiferencaDias(parseDataBR(etapaAberta.fim), hoje);
+        const textoDias = diasRestantes === 0 ? "Encerra HOJE!" : `Faltam ${diasRestantes} dia(s)`;
+        banner.className = diasRestantes <= 7 ? "status-banner urgente" : "status-banner aberto";
+        tituloEl.textContent = diasRestantes <= 7
+          ? `⚠️ Reta Final: ${etapaAberta.etapa}`
+          : `🟢 Etapa Aberta: ${etapaAberta.etapa}`;
+        subEl.textContent = `Período: ${formatarDataBR(etapaAberta.inicio)} a ${formatarDataBR(etapaAberta.fim)} • ${textoDias}`;
+        return;
+      }
+
+      const proximaEtapa = todasEtapas.find(e => parseDataBR(e.inicio) > hoje);
+      if (proximaEtapa) {
+        ANO_SELECIONADO = proximaEtapa.anoCenso;
+        const diasParaAbrir = calcularDiferencaDias(parseDataBR(proximaEtapa.inicio), hoje);
+        banner.className = "status-banner proximo";
+        tituloEl.textContent = `📅 Próxima Etapa: ${proximaEtapa.etapa}`;
+        subEl.textContent = `Inicia em ${formatarDataBR(proximaEtapa.inicio)} (faltam ${diasParaAbrir} dias) • Encerra em ${formatarDataBR(proximaEtapa.fim)}`;
+        return;
+      }
+
+      const anosDisponiveis = Object.keys(DADOS_CRONOGRAMA).sort();
+      ANO_SELECIONADO = anosDisponiveis[anosDisponiveis.length - 1] || "";
+      banner.className = "status-banner proximo";
+      tituloEl.textContent = "Ciclo do Censo Escolar Concluído";
+      subEl.textContent = "Aguardando inclusão das próximas datas na planilha oficial.";
+    }
+
+    function abrirModalCronograma() {
+      const anos = Object.keys(DADOS_CRONOGRAMA).sort();
+      if (anos.length === 0) {
+        alert("Nenhuma data carregada ainda. Verifique se o link CSV da sua planilha foi colado em URL_PLANILHA_CSV.");
+        return;
+      }
+      if (!ANO_SELECIONADO || !DADOS_CRONOGRAMA[ANO_SELECIONADO]) {
+        ANO_SELECIONADO = anos[anos.length - 1];
+      }
+      renderizarAbasCronograma(anos);
+      renderizarEtapasAno(ANO_SELECIONADO);
+      abrirModal("modal-cronograma");
+    }
+
+    function renderizarAbasCronograma(anos) {
+      const abasEl = document.getElementById("abas-anos");
+      abasEl.innerHTML = anos.map(ano => `
+        <button type="button" class="ano-tab ${ano === ANO_SELECIONADO ? 'ativo' : ''}" onclick="trocarAnoCronograma('${ano}')">
+          Censo ${ano}
+        </button>
+      `).join("");
+    }
+
+    function trocarAnoCronograma(ano) {
+      ANO_SELECIONADO = ano;
+      renderizarAbasCronograma(Object.keys(DADOS_CRONOGRAMA).sort());
+      renderizarEtapasAno(ano);
+    }
+
+    function gerarLinkGoogleAgenda(etapa) {
+      const dIni = parseDataBR(etapa.inicio);
+      const dFim = parseDataBR(etapa.fim);
+      dFim.setDate(dFim.getDate() + 1);
+      const fmtGoogle = (d) => `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, "0")}${String(d.getDate()).padStart(2, "0")}`;
+      const titulo = encodeURIComponent(`Censo Escolar: ${etapa.etapa}`);
+      const detalhes = encodeURIComponent(etapa.descricao || "Prazo oficial do Censo Escolar (Educacenso/INEP).");
+      return `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${titulo}&dates=${fmtGoogle(dIni)}/${fmtGoogle(dFim)}&details=${detalhes}`;
+    }
+
+    function renderizarEtapasAno(ano) {
+      const hoje = new Date();
+      hoje.setHours(0, 0, 0, 0);
+
+      const listaEl = document.getElementById("lista-etapas-cronograma");
+      const etapas = DADOS_CRONOGRAMA[ano] || [];
+      let encontrouProxima = false;
+
+      listaEl.innerHTML = etapas.map(etapa => {
+        const ini = parseDataBR(etapa.inicio);
+        const fim = parseDataBR(etapa.fim);
+
+        let badgeHtml = `<span class="badge-etapa badge-programada">Programada</span>`;
+        let classeExtra = "";
+
+        if (hoje > fim) {
+          badgeHtml = `<span class="badge-etapa badge-concluida">Concluída</span>`;
+        } else if (hoje >= ini && hoje <= fim) {
+          badgeHtml = `<span class="badge-etapa badge-andamento">Em Andamento</span>`;
+          classeExtra = "destaque-atual";
+        } else if (!encontrouProxima) {
+          encontrouProxima = true;
+          badgeHtml = `<span class="badge-etapa badge-proxima">Próxima</span>`;
+          classeExtra = "destaque-proxima";
+        }
+
+        const periodoTexto = formatarDataBR(etapa.inicio) === formatarDataBR(etapa.fim)
+          ? `Data: ${formatarDataBR(etapa.inicio)}`
+          : `Período: ${formatarDataBR(etapa.inicio)} a ${formatarDataBR(etapa.fim)}`;
+
+        const linkAgenda = gerarLinkGoogleAgenda(etapa);
+        const botaoAgenda = hoje <= fim
+          ? `<a href="${linkAgenda}" target="_blank" rel="noopener noreferrer" class="btn-agenda">+ Salvar lembrete no Google Agenda</a>`
+          : '';
+
+        return `
+          <div class="timeline-item ${classeExtra}">
+            <div class="timeline-topo">
+              <span class="timeline-data">📅 ${periodoTexto}</span>
+              ${badgeHtml}
+            </div>
+            <div class="timeline-etapa-nome">${etapa.etapa}</div>
+            <div class="timeline-desc">${etapa.descricao}</div>
+            ${botaoAgenda}
+          </div>
+        `;
+      }).join("");
+    }
+
+    // =========================================================================
+    // 3. CONTROLE DOS MODAIS E QR CODE
+    // =========================================================================
+
+    // Gera o QR Code localmente (SVG) a partir do link do cartão — não depende de internet
     function gerarQrCodeSvg(texto) {
       const qr = qrcode(0, "M");
       qr.addData(texto);
@@ -593,24 +1198,31 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 
     function abrirQrCode(index) {
       const item = CONFIG_CARTOES[index];
-      modalTitulo.textContent = item.titulo;
-      modalQrImg.src = gerarQrCodeSvg(item.link);
-      modal.classList.add("ativo");
+      document.getElementById("modal-titulo").textContent = item.titulo;
+      document.getElementById("modal-qr-img").src = gerarQrCodeSvg(item.link);
+      abrirModal("modal-qr");
     }
 
-    function fecharModal() {
-      modal.classList.remove("ativo");
+    function abrirModal(id) {
+      document.getElementById(id).classList.add("ativo");
     }
 
-    function fecharModalFora(event) {
-      if (event.target === modal) {
-        fecharModal();
+    function fecharModais() {
+      document.querySelectorAll(".modal-overlay").forEach(m => m.classList.remove("ativo"));
+    }
+
+    function fecharModaisFora(event) {
+      if (event.target.classList.contains("modal-overlay")) {
+        fecharModais();
       }
     }
 
     document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") fecharModal();
+      if (e.key === "Escape") fecharModais();
     });
+
+    // Inicia a sincronização com o Google Sheets ao carregar a página
+    carregarCronograma();
   </script>
 
 </body>
