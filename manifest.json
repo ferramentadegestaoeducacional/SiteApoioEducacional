@@ -10,13 +10,13 @@
   "theme_color": "#0F294A",
   "icons": [
     {
-      "src": "./logo-portal.png",
+      "src": "./icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any maskable"
     },
     {
-      "src": "./logo-portal.png",
+      "src": "./logo-portal-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any maskable"
