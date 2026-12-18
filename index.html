@@ -214,22 +214,29 @@
 <body>
 
   <!-- CABEÇALHO -->
-  <header class="hero-header">
+   <header class="hero-header">
+    <!-- Barra superior com o Logo na esquerda e o botão "Instalar App" na mesma direção à direita -->
     <div class="top-nav">
+      <div class="logo-card">
+        <img src="./logo-portal-512.png" alt="Portal de Apoio — Censo Escolar & Gestão Educacional">
+      </div>
+
       <button type="button" class="btn-instalar-app" onclick="abrirModal('modal-instalar')">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
-        Instalar App
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect>
+          <line x1="12" y1="18" x2="12.01" y2="18"></line>
+        </svg>
+        <span>Instalar App</span>
       </button>
     </div>
 
+    <!-- Título e subtítulo centralizados bem no meio -->
     <div class="hero-content">
-      <div class="logo-card">
-        <img src="./logo-portal.png" alt="Portal de Apoio — Censo Escolar & Gestão Educacional">
-      </div>
       <h1>Portal de Apoio — Censo Escolar &amp; Gestão Educacional</h1>
       <p>Ferramentas, formulários e orientações técnicas para Secretários Escolares</p>
     </div>
   </header>
+
 
   <!-- CONTEÚDO PRINCIPAL -->
   <main class="main-container">
