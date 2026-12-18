@@ -4,19 +4,37 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Portal de Apoio — Censo Escolar & Gestão Educacional</title>
-  <!-- Ícones do Navegador e Dispositivos Apple -->
-  <link rel="icon" href="./favicon-32.png" type="image/png">
-  <link rel="apple-touch-icon" href="./apple-touch-icon.png">
 
-  <!-- Configuração PWA (Instalar na Tela Inicial) -->
-  <link rel="manifest" href="./manifest.json">
-  <meta name="theme-color" content="#0F294A">
+  <!-- Título e Configuração Mobile / PWA -->
+  <meta name="application-name" content="Portal de Apoio">
+  <meta name="apple-mobile-web-app-title" content="Portal de Apoio">
   <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="theme-color" content="#0F294A">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <!-- Manifesto PWA -->
+  <link rel="manifest" href="./manifest.json">
+
+  <!-- Favicon para abas de navegadores -->
+  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png">
+  <link rel="shortcut icon" href="./favicon-32.png">
+
+  <!-- Ícone para tela inicial iOS (iPhone e iPad) -->
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
+
+  <!-- Cartão de Compartilhamento (Open Graph / WhatsApp / Redes Sociais) -->
+  <meta property="og:title" content="Portal de Apoio — Censo Escolar & Gestão Educacional">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="./logo-header-wide.png">
+  <meta property="og:image:width" content="800">
+  <meta property="og:image:height" content="280">
+
+  <!-- Fontes -->
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
+
   <style>
     :root {
       --navy-dark: #071933;
@@ -1247,6 +1265,14 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 
     // Inicia a sincronização com o Google Sheets ao carregar a página
     carregarCronograma();
+
+     if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js')
+        .then((reg) => console.log('Service Worker registrado:', reg.scope))
+        .catch((err) => console.error('Erro ao registrar Service Worker:', err));
+    });
+  }
   </script>
 
 </body>
