@@ -1,22 +1,22 @@
 {
-  "name": "Portal de Apoio — Censo Escolar & Gestão Educacional",
-  "short_name": "Portal Censo",
-  "description": "Ferramentas, formulários e orientações técnicas para Secretários Escolares",
+  "name": "Portal de Apoio",
+  "short_name": "Portal de Apoio",
+  "description": "Portal de Apoio Educacional",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#0F294A",
-  "theme_color": "#0F294A",
+  "background_color": "#ffffff",
+  "theme_color": "#102a4c",
   "icons": [
     {
-      "src": "./icon-192.png",
+      "src": "icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
     },
     {
-      "src": "./logo-portal-512.png",
+      "src": "logo-portal-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any maskable"
