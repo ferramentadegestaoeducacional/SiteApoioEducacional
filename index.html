@@ -907,11 +907,11 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     //
     // Se a URL ficar vazia (""), ou se o painel estiver fora do ar, o site usa
     // a lista CARTOES_PADRAO logo abaixo (lista de segurança).
-    const URL_API_CARTOES = "https://script.google.com/macros/s/AKfycbzNCasMUjiwyQuq7tASefLbr-JcjJ8yyJfBKOJJ1RGxXPVkWVIUzWRruFyl31AzPx23/exec";   // <-- COLE AQUI a URL do app da web (…/exec)
+    const URL_API_CARTOES = "";   // <-- COLE AQUI a URL do app da web (…/exec)
 
     // Atalho: abrir o site com #admin no final leva ao login do painel master.
-    if (URL_API_CARTOES && location.hash === "#admin") {
-      location.replace(URL_API_CARTOES + (URL_API_CARTOES.indexOf("?") >= 0 ? "&" : "?") + "page=admin");
+    if (location.hash === "#admin") {
+      location.replace("./admin.html");
     }
 
     // Lista de segurança (usada somente se o painel não responder e não houver cópia salva)
@@ -1075,9 +1075,11 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         if (!dados || !dados.ok || !Array.isArray(dados.cards)) throw new Error("Resposta inválida");
         salvarCacheCartoes(dados);
         renderCartoes(normalizarCartoesApi(dados));
+        carregarCronograma(dados.cronogramaCsv);
       } catch (erro) {
         const guardado = lerCacheCartoes();
         renderCartoes(guardado ? normalizarCartoesApi(guardado) : CARTOES_PADRAO);
+        carregarCronograma(guardado && guardado.cronogramaCsv);
       }
     }
 
@@ -1132,12 +1134,13 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       return resultado;
     }
 
-    async function carregarCronograma() {
+    async function carregarCronograma(urlCsv) {
+      const URL_USADA = urlCsv || URL_PLANILHA_CSV;
       try {
-        if (!URL_PLANILHA_CSV || URL_PLANILHA_CSV.includes("COLE_AQUI")) {
+        if (!URL_USADA || URL_USADA.includes("COLE_AQUI")) {
           throw new Error("Link CSV ainda não configurado");
         }
-        const resposta = await fetch(URL_PLANILHA_CSV);
+        const resposta = await fetch(URL_USADA);
         if (!resposta.ok) throw new Error("Erro ao acessar a planilha");
         const textoCSV = await resposta.text();
         const linhas = textoCSV.split(/\r?\n/).filter(l => l.trim() !== "");
@@ -1353,7 +1356,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     });
 
     // Inicia a sincronização com o Google Sheets ao carregar a página
-    carregarCronograma();
+    if (!URL_API_CARTOES) carregarCronograma(); // com API, o cronograma é carregado depois da lista (usa o link do painel)
     carregarCartoes();
   </script>
 
