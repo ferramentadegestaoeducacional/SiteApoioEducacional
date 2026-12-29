@@ -9,8 +9,8 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="Painel Master">
   <link rel="manifest" href="./manifest-admin.json">
-  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png">
-  <link rel="apple-touch-icon" href="./apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="./icone-admin-32.png">
+  <link rel="apple-touch-icon" href="./icone-admin-180.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
@@ -43,6 +43,21 @@
     h1, h2, h3 { font-family: 'Plus Jakarta Sans', 'Inter', sans-serif; }
     button { font-family: inherit; cursor: pointer; }
     [hidden] { display: none !important; }
+
+    /* ---------- TELA INICIAL ---------- */
+    .inicio-wrap {
+      min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px;
+      background: radial-gradient(circle at 20% 20%, var(--navy-light) 0%, var(--navy) 45%, var(--navy-dark) 100%);
+      color: #fff; text-align: center;
+    }
+    .inicio-box { width: 100%; max-width: 360px; }
+    .inicio-icone { border-radius: 30px; box-shadow: 0 18px 40px rgba(0,0,0,.45), 0 0 0 3px rgba(212,175,55,.45); margin-bottom: 26px; }
+    .inicio-box h1 { font-family: 'Plus Jakarta Sans', 'Inter', sans-serif; font-size: 1.9rem; margin-bottom: 6px; }
+    .inicio-box .linha-ouro { width: 64px; height: 4px; border-radius: 4px; background: var(--gold); margin: 12px auto 14px; }
+    .inicio-box p { color: #cdd7e6; font-size: .95rem; line-height: 1.5; margin-bottom: 28px; }
+    .inicio-box .btn { width: 100%; padding: 14px 18px; font-size: 1rem; }
+    .inicio-box .voltar { display: inline-block; margin-top: 18px; color: #cdd7e6; font-size: .88rem; text-decoration: underline; }
+    .inicio-rodape { margin-top: 34px; font-size: .75rem; color: #8ea2c0; }
 
     /* ---------- LOGIN ---------- */
     .login-wrap {
@@ -292,6 +307,33 @@
 </head>
 <body>
 
+  <!-- ===================== TELA INICIAL ===================== -->
+  <section id="tela-inicio" class="inicio-wrap" hidden>
+    <div class="inicio-box">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="132" height="132" class="inicio-icone" role="img" aria-label="Painel Master">
+  <defs>
+    <linearGradient id="fundoI" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1A3B66"/><stop offset="0.5" stop-color="#0F294A"/><stop offset="1" stop-color="#071933"/></linearGradient>
+    <linearGradient id="ouroI" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E8C85A"/><stop offset="1" stop-color="#C29F2C"/></linearGradient>
+  </defs>
+  <rect width="512" height="512" fill="url(#fundoI)"/>
+  <circle cx="256" cy="256" r="196" fill="none" stroke="#D4AF37" stroke-opacity=".25" stroke-width="4"/>
+  <path d="M256 92 L384 138 V256 C384 330 330 384 256 420 C182 384 128 330 128 256 V138 Z" fill="url(#ouroI)"/>
+  <path d="M256 124 L354 159 V256 C354 314 313 356 256 386 C199 356 158 314 158 256 V159 Z" fill="#0F294A"/>
+  <path d="M214 246 V224 a42 42 0 0 1 84 0 V246" fill="none" stroke="#D4AF37" stroke-width="16" stroke-linecap="round"/>
+  <rect x="198" y="242" width="116" height="84" rx="16" fill="url(#ouroI)"/>
+  <circle cx="256" cy="278" r="12" fill="#0F294A"/>
+  <rect x="250" y="282" width="12" height="26" rx="6" fill="#0F294A"/>
+</svg>
+
+      <h1>Painel Master</h1>
+      <div class="linha-ouro"></div>
+      <p>Portal de Apoio — Censo Escolar &amp; Gestão Educacional<br>Área restrita para quem administra os cartões e o cronograma do site.</p>
+      <button type="button" class="btn btn-gold" id="btn-iniciar">Acessar painel</button>
+      <a class="voltar" href="./" target="_self">Voltar ao site</a>
+      <div class="inicio-rodape">Acesso protegido por usuário e senha</div>
+    </div>
+  </section>
+
   <!-- ===================== LOGIN ===================== -->
   <section id="tela-login" class="login-wrap" hidden>
     <form class="login-box" id="form-login" autocomplete="on">
@@ -512,7 +554,13 @@
     // ------------------------------------------------------------------
     // Telas
     // ------------------------------------------------------------------
+    function mostrarInicio() {
+      $('tela-painel').hidden = true;
+      $('tela-login').hidden = true;
+      $('tela-inicio').hidden = false;
+    }
     function mostrarLogin() {
+      $('tela-inicio').hidden = true;
       $('grupo-api').hidden = !!urlApi();
       $('login-api').value = urlApi();
       $('tela-painel').hidden = true;
@@ -527,6 +575,7 @@
       estado.cartoes = pacote.cartoes || [];
       guardarToken(pacote.token);
       $('top-usuario').textContent = 'Conectado como ' + pacote.usuario;
+      $('tela-inicio').hidden = true;
       $('tela-login').hidden = true;
       $('tela-painel').hidden = false;
       desenharLista();
@@ -810,13 +859,14 @@
       var t = estado.token;
       estado.token = ''; guardarToken('');
       chamar('apiSair', t).catch(function () { /* sem problema */ });
-      mostrarLogin();
+      mostrarInicio();
     }
 
     // ------------------------------------------------------------------
     // Eventos
     // ------------------------------------------------------------------
     $('form-login').addEventListener('submit', entrar);
+    $('btn-iniciar').addEventListener('click', mostrarLogin);
     $('btn-sair').addEventListener('click', sair);
     $('btn-novo').addEventListener('click', function () { abrirFormulario(null); });
     $('btn-atualizar').addEventListener('click', atualizarLista);
@@ -853,8 +903,8 @@
     // ------------------------------------------------------------------
     (function iniciar() {
       var t = lerToken();
-      if (!t || !urlApi()) { mostrarLogin(); return; }
-      chamar('apiSessao', t).then(entrarNoPainel).catch(function () { guardarToken(''); mostrarLogin(); });
+      if (!t || !urlApi()) { mostrarInicio(); return; }
+      chamar('apiSessao', t).then(entrarNoPainel).catch(function () { guardarToken(''); mostrarInicio(); });
     })();
       if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
       navigator.serviceWorker.register('./sw.js').catch(function () { /* instalação continua possível sem isso */ });
