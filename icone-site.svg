@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="fundo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1F4478"/><stop offset=".5" stop-color="#0F294A"/><stop offset="1" stop-color="#061630"/></linearGradient>
+    <linearGradient id="ouro" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F0D36E"/><stop offset="1" stop-color="#C29F2C"/></linearGradient>
+    <linearGradient id="miolo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#16396A"/><stop offset="1" stop-color="#0B2142"/></linearGradient>
+    <radialGradient id="brilho" cx=".5" cy=".38" r=".8"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".07"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="512" height="512" fill="url(#fundo)"/>
+  <rect width="512" height="512" fill="url(#brilho)"/>
+  <g transform="translate(-16 0)">
+  <path d="M144.0 372.0 L141.5 366.2 L138.9 360.4 L136.5 354.6 L134.0 348.8 L131.6 343.0 L129.3 337.2 L127.0 331.4 L124.9 325.6 L122.8 319.8 L120.9 314.0 L119.1 308.2 L117.5 302.4 L116.0 296.6 L114.6 290.8 L113.4 285.0 L112.4 279.2 L111.5 273.4 L110.9 267.6 L110.4 261.8 L110.1 256.0 L110.0 250.2 L110.1 244.4 L110.4 238.6 L110.8 232.8 L111.5 227.0 L112.3 221.2 L113.3 215.4 L114.5 209.6 L115.8 203.8 L117.3 198.0 L118.9 192.2 L120.7 186.4 L122.6 180.6 L124.7 174.8 L126.8 169.0 L129.0 163.2 L131.4 157.4 L133.7 151.6 L136.2 145.8 L138.7 140.0" fill="none" stroke="url(#ouro)" stroke-width="6" stroke-linecap="round"/>
+  <ellipse cx="138.9" cy="360.4" rx="15" ry="6.5" fill="url(#ouro)" transform="rotate(-168.3 138.9 360.4) translate(7.0 0)"/>
+  <ellipse cx="138.9" cy="360.4" rx="15" ry="6.5" fill="url(#ouro)" transform="rotate(-58.3 138.9 360.4) translate(7.0 0)"/>
+  <ellipse cx="127.0" cy="331.4" rx="15" ry="6.5" fill="url(#ouro)" transform="rotate(-165.3 127.0 331.4) translate(7.0 0)"/>
+  <ellipse cx="127.0" cy="331.4" rx="15" ry="6.5" fill="url(#ouro)" transform="rotate(-55.3 127.0 331.4) translate(7.0 0)"/>
+  <ellipse cx="117.5" cy="302.4" rx="15" ry="6.5" fill="url(#ouro)" transform="rotate(-159.6 117.5 302.4) translate(7.0 0)"/>
+  <ellipse cx="117.5" cy="302.4" rx="15" ry="6.5" fill="url(#ouro)" transform="rotate(-49.6 117.5 302.4) translate(7.0 0)"/>
+  <ellipse cx="111.5" cy="273.4" rx="15" ry="6.5" fill="url(#ouro)" transform="rotate(-151.5 111.5 273.4) translate(7.0 0)"/>
+  <ellipse cx="111.5" cy="273.4" rx="15" ry="6.5" fill="url(#ouro)" transform="rotate(-41.5 111.5 273.4) translate(7.0 0)"/>
+  <ellipse cx="110.1" cy="244.4" rx="15" ry="6.5" fill="url(#ouro)" transform="rotate(-142.3 110.1 244.4) translate(7.0 0)"/>
+  <ellipse cx="110.1" cy="244.4" rx="15" ry="6.5" fill="url(#ouro)" transform="rotate(-32.3 110.1 244.4) translate(7.0 0)"/>
+  <ellipse cx="113.3" cy="215.4" rx="15" ry="6.5" fill="url(#ouro)" transform="rotate(-133.6 113.3 215.4) translate(7.0 0)"/>
+  <ellipse cx="113.3" cy="215.4" rx="15" ry="6.5" fill="url(#ouro)" transform="rotate(-23.6 113.3 215.4) translate(7.0 0)"/>
+  <ellipse cx="120.7" cy="186.4" rx="15" ry="6.5" fill="url(#ouro)" transform="rotate(-126.8 120.7 186.4) translate(7.0 0)"/>
+  <ellipse cx="120.7" cy="186.4" rx="15" ry="6.5" fill="url(#ouro)" transform="rotate(-16.8 120.7 186.4) translate(7.0 0)"/>
+  <ellipse cx="131.4" cy="157.4" rx="15" ry="6.5" fill="url(#ouro)" transform="rotate(-122.6 131.4 157.4) translate(7.0 0)"/>
+  <ellipse cx="131.4" cy="157.4" rx="15" ry="6.5" fill="url(#ouro)" transform="rotate(-12.6 131.4 157.4) translate(7.0 0)"/>
+  </g>
+  <g transform="translate(16 0)">
+  <path d="M368.0 372.0 L370.5 366.2 L373.1 360.4 L375.5 354.6 L378.0 348.8 L380.4 343.0 L382.7 337.2 L385.0 331.4 L387.1 325.6 L389.2 319.8 L391.1 314.0 L392.9 308.2 L394.5 302.4 L396.0 296.6 L397.4 290.8 L398.6 285.0 L399.6 279.2 L400.5 273.4 L401.1 267.6 L401.6 261.8 L401.9 256.0 L402.0 250.2 L401.9 244.4 L401.6 238.6 L401.2 232.8 L400.5 227.0 L399.7 221.2 L398.7 215.4 L397.5 209.6 L396.2 203.8 L394.7 198.0 L393.1 192.2 L391.3 186.4 L389.4 180.6 L387.3 174.8 L385.2 169.0 L383.0 163.2 L380.6 157.4 L378.3 151.6 L375.8 145.8 L373.3 140.0" fill="none" stroke="url(#ouro)" stroke-width="6" stroke-linecap="round"/>
+  <ellipse cx="373.1" cy="360.4" rx="15" ry="6.5" fill="url(#ouro)" transform="rotate(-121.7 373.1 360.4) translate(7.0 0)"/>
+  <ellipse cx="373.1" cy="360.4" rx="15" ry="6.5" fill="url(#ouro)" transform="rotate(-11.7 373.1 360.4) translate(7.0 0)"/>
+  <ellipse cx="385.0" cy="331.4" rx="15" ry="6.5" fill="url(#ouro)" transform="rotate(-124.7 385.0 331.4) translate(7.0 0)"/>
+  <ellipse cx="385.0" cy="331.4" rx="15" ry="6.5" fill="url(#ouro)" transform="rotate(-14.7 385.0 331.4) translate(7.0 0)"/>
+  <ellipse cx="394.5" cy="302.4" rx="15" ry="6.5" fill="url(#ouro)" transform="rotate(-130.4 394.5 302.4) translate(7.0 0)"/>
+  <ellipse cx="394.5" cy="302.4" rx="15" ry="6.5" fill="url(#ouro)" transform="rotate(-20.4 394.5 302.4) translate(7.0 0)"/>
+  <ellipse cx="400.5" cy="273.4" rx="15" ry="6.5" fill="url(#ouro)" transform="rotate(-138.5 400.5 273.4) translate(7.0 0)"/>
+  <ellipse cx="400.5" cy="273.4" rx="15" ry="6.5" fill="url(#ouro)" transform="rotate(-28.5 400.5 273.4) translate(7.0 0)"/>
+  <ellipse cx="401.9" cy="244.4" rx="15" ry="6.5" fill="url(#ouro)" transform="rotate(-147.7 401.9 244.4) translate(7.0 0)"/>
+  <ellipse cx="401.9" cy="244.4" rx="15" ry="6.5" fill="url(#ouro)" transform="rotate(-37.7 401.9 244.4) translate(7.0 0)"/>
+  <ellipse cx="398.7" cy="215.4" rx="15" ry="6.5" fill="url(#ouro)" transform="rotate(-156.4 398.7 215.4) translate(7.0 0)"/>
+  <ellipse cx="398.7" cy="215.4" rx="15" ry="6.5" fill="url(#ouro)" transform="rotate(-46.4 398.7 215.4) translate(7.0 0)"/>
+  <ellipse cx="391.3" cy="186.4" rx="15" ry="6.5" fill="url(#ouro)" transform="rotate(-163.2 391.3 186.4) translate(7.0 0)"/>
+  <ellipse cx="391.3" cy="186.4" rx="15" ry="6.5" fill="url(#ouro)" transform="rotate(-53.2 391.3 186.4) translate(7.0 0)"/>
+  <ellipse cx="380.6" cy="157.4" rx="15" ry="6.5" fill="url(#ouro)" transform="rotate(-167.4 380.6 157.4) translate(7.0 0)"/>
+  <ellipse cx="380.6" cy="157.4" rx="15" ry="6.5" fill="url(#ouro)" transform="rotate(-57.4 380.6 157.4) translate(7.0 0)"/>
+  </g>
+  <path d="M256 92 L380 136 V250 C380 324 328 376 256 410 C184 376 132 324 132 250 V136 Z" fill="url(#ouro)"/>
+  <path d="M256 118 L356 154 V250 C356 310 315 352 256 380 C197 352 156 310 156 250 V154 Z" fill="url(#miolo)"/>
+  <!-- livro aberto -->
+  <path d="M256 276 C236 262 208 260 184 268 V336 C208 328 236 330 256 344 Z" fill="url(#ouro)"/>
+  <path d="M256 276 C276 262 304 260 328 268 V336 C304 328 276 330 256 344 Z" fill="#F4E4A6"/>
+  <path d="M256 276 V344" stroke="#0F294A" stroke-width="4" stroke-linecap="round"/>
+  <!-- capelo -->
+  <path d="M256 166 L326 198 L256 230 L186 198 Z" fill="url(#ouro)"/>
+  <path d="M220 214 V240 C238 254 274 254 292 240 V214 L256 230 Z" fill="#C29F2C"/>
+  <path d="M322 200 V238" stroke="#F0D36E" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="322" cy="244" r="7" fill="#F0D36E"/>
+  <!-- estrelas -->
+  <path d="M256 128 l4 9 10 1 -8 7 3 10 -9-6 -9 6 3-10 -8-7 10-1z" fill="#F0D36E" opacity=".0"/>
+</svg>
