@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Portal de Apoio — Censo Escolar & Gestão Educacional</title>
   <!-- Ícones do Navegador e Dispositivos Apple -->
-  <link rel="icon" href="./icones-site/icone-site-32.png" type="image/png">
-  <link rel="apple-touch-icon" href="./icones-site/icone-site-180.png">
+  <link rel="icon" href="./icone-site-32.png" type="image/png">
+  <link rel="apple-touch-icon" href="./icone-site-180.png">
 
   <!-- Configuração PWA (Instalar na Tela Inicial) -->
   <link rel="manifest" href="./manifest.json">
@@ -97,18 +97,21 @@
   background: none;
   border: none;
   padding: 0;
-  box-shadow: none;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
+  border-radius: 50%;
+  overflow: hidden;
+  box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.55), 0 6px 16px rgba(0, 0, 0, 0.35);
 }
 
 .logo-card img {
   width: 100%;
   height: 100%;
-  object-fit: contain;
+  object-fit: cover;
   display: block;
+  transform: scale(1.22);
 }
 
 .btn-instalar-app {
@@ -784,7 +787,7 @@
     <!-- Barra superior com o Logo na esquerda e o botão "Instalar App" na mesma direção à direita -->
     <div class="top-nav">
       <div class="logo-card">
-        <img src="./logo-portal-512.png" alt="Portal de Apoio — Censo Escolar & Gestão Educacional">
+        <img src="./icone-site-192.png" alt="Portal de Apoio — Censo Escolar & Gestão Educacional">
       </div>
 
       <button type="button" class="btn-instalar-app" onclick="instalarApp()">
