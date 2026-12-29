@@ -4,37 +4,19 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Portal de Apoio — Censo Escolar & Gestão Educacional</title>
+  <!-- Ícones do Navegador e Dispositivos Apple -->
+  <link rel="icon" href="./favicon-32.png" type="image/png">
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png">
 
-  <!-- Título e Configuração Mobile / PWA -->
-  <meta name="application-name" content="Portal de Apoio">
-  <meta name="apple-mobile-web-app-title" content="Portal de Apoio">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="theme-color" content="#0F294A">
-
-  <!-- Manifesto PWA -->
+  <!-- Configuração PWA (Instalar na Tela Inicial) -->
   <link rel="manifest" href="./manifest.json">
+  <meta name="theme-color" content="#0F294A">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 
-  <!-- Favicon para abas de navegadores -->
-  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png">
-  <link rel="shortcut icon" href="./favicon-32.png">
-
-  <!-- Ícone para tela inicial iOS (iPhone e iPad) -->
-  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
-
-  <!-- Cartão de Compartilhamento (Open Graph / WhatsApp / Redes Sociais) -->
-  <meta property="og:title" content="Portal de Apoio — Censo Escolar & Gestão Educacional">
-  <meta property="og:type" content="website">
-  <meta property="og:image" content="./logo-header-wide.png">
-  <meta property="og:image:width" content="800">
-  <meta property="og:image:height" content="280">
-
-  <!-- Fontes -->
-  <link rel="preconnect" href="https://googleapis.com">
-  <link rel="preconnect" href="https://gstatic.com" crossorigin>
-  <link href="https://googleapis.com" rel="stylesheet">
-
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
       --navy-dark: #071933;
@@ -110,8 +92,8 @@
 }
 
 .logo-card {
-  width: 50px;
-  height: 50px;
+  width: 85px;
+  height: 85px;
   background: none;
   border: none;
   padding: 0;
@@ -189,7 +171,7 @@
 
 @media (max-width: 600px) {
   .logo-card {
-    width: 195px;
+    width: 64px;
     height: 64px;
   }
 }
@@ -436,6 +418,19 @@
     .card-item:hover .card-seta {
       transform: translateX(3px);
     }
+
+    /* ================= AVISOS DA GRADE DE CARTÕES ================= */
+    .cards-aviso {
+      grid-column: 1 / -1;
+      text-align: center;
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+      padding: 28px 16px;
+      background: #FFFFFF;
+      border: 1px dashed #CBD5E1;
+      border-radius: 16px;
+    }
+    .card-link-area[aria-disabled="true"] { cursor: default; }
 
     /* ================= MODAIS ================= */
     .modal-overlay {
@@ -889,7 +884,7 @@
   <footer class="site-footer">
     <div class="footer-inner">
       <p class="footer-title">Portal de Apoio Educacional • Censo Escolar &amp; Gestão Educacional</p>
-      <p class="footer-desc">Ambiente técnico de apoio à gestão escolar, coleta de dados e acompanhamento de indicadores •</p>
+      <p class="footer-desc">Ambiente técnico de apoio à gestão escolar, coleta de dados e acompanhamento de indicadores • Referência 2026</p>
       <p class="footer-note">Ferramenta auxiliar aos Secretários Escolares. Os registros oficiais devem ser validados no Sistema Educacenso/INEP.</p>
     </div>
   </footer>
@@ -902,9 +897,25 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   <!-- SCRIPT DE CONFIGURAÇÃO E RENDERIZAÇÃO -->
   <script>
     // =========================================================================
-    // 1. CONFIGURAÇÃO DOS CARTÕES (EDITE SEUS LINKS AQUI)
+    // 1. CARTÕES DO "ACESSO RÁPIDO"
     // =========================================================================
-    const CONFIG_CARTOES = [
+    // Os cartões agora vêm do PAINEL MASTER (Google Apps Script): o master cria,
+    // edita, oculta e troca links, e o site mostra o resultado na hora.
+    //
+    // Para ligar o site ao painel, cole abaixo a URL do app da web (termina com /exec).
+    // Passo a passo completo: veja o início do arquivo Code.gs.
+    //
+    // Se a URL ficar vazia (""), ou se o painel estiver fora do ar, o site usa
+    // a lista CARTOES_PADRAO logo abaixo (lista de segurança).
+    const URL_API_CARTOES = "";   // <-- COLE AQUI a URL do app da web (…/exec)
+
+    // Atalho: abrir o site com #admin no final leva ao login do painel master.
+    if (URL_API_CARTOES && location.hash === "#admin") {
+      location.replace(URL_API_CARTOES + (URL_API_CARTOES.indexOf("?") >= 0 ? "&" : "?") + "page=admin");
+    }
+
+    // Lista de segurança (usada somente se o painel não responder e não houver cópia salva)
+    const CARTOES_PADRAO = [
       {
         titulo: "Questionário da Escola",
         subtitulo: "Acesse o formulário",
@@ -936,7 +947,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       {
         titulo: "Painel de Matrículas",
         subtitulo: "Acompanhamento em tempo real",
-        link: "https://ferramentadegestaoeducacional.github.io/Paineldematriculas/", // <-- Substitua pelo link real
+        link: "https://SEU-LINK-MATRICULAS.com", // <-- Substitua pelo link real
         exibirBotaoQr: true,
         icone: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>`
       },
@@ -957,40 +968,118 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       }
     ];
 
-    // Renderizar Cartões
+    // ---- Renderização dos cartões ----
     const grade = document.getElementById("grade-cartoes");
     const iconeQrMini = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>`;
+    const ICONE_GENERICO = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"></path><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"></path></svg>`;
+    const CHAVE_CACHE_CARTOES = "portal_cartoes_v1";
+    let CARTOES_ATUAIS = [];
 
-    CONFIG_CARTOES.forEach((item, index) => {
-      const linkPendente = /SEU-LINK|COLE_AQUI/i.test(item.link);
-      const botaoQrHtml = (item.exibirBotaoQr && !linkPendente)
-        ? `<button type="button" class="btn-qr" onclick="abrirQrCode(${index})" title="Gerar QR Code para celular">${iconeQrMini}<span>QR Code</span></button>`
-        : '';
+    function esc(t) {
+      return String(t == null ? "" : t).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    }
 
-      const linkProps = item.abrirModalCronograma
-        ? `href="javascript:void(0)" onclick="abrirModalCronograma()"`
-        : `href="${item.link}" target="_blank" rel="noopener noreferrer"`;
+    function urlSegura(u) {
+      const t = String(u || "").trim();
+      return /^https?:\/\/[^\s<>"']+$/i.test(t) ? t : "";
+    }
 
-      grade.innerHTML += `
+    function renderCartoes(lista) {
+      CARTOES_ATUAIS = lista;
+      if (!lista.length) {
+        grade.innerHTML = '<p class="cards-aviso">Nenhum cartão disponível no momento.</p>';
+        return;
+      }
+
+      grade.innerHTML = lista.map((item, index) => {
+        const pendente = /SEU-LINK|COLE_AQUI/i.test(item.link || "");
+        const href = (item.abrirModalCronograma || pendente) ? "" : urlSegura(item.link);
+        const semLink = !item.abrirModalCronograma && !href;
+
+        let linkProps;
+        if (item.abrirModalCronograma) {
+          linkProps = `href="javascript:void(0)" onclick="abrirModalCronograma()"`;
+        } else if (semLink) {
+          linkProps = `href="javascript:void(0)" aria-disabled="true" title="Link ainda não configurado"`;
+        } else {
+          linkProps = `href="${esc(href)}"` + (item.novaAba === false ? "" : ` target="_blank" rel="noopener noreferrer"`);
+        }
+
+        const botaoQrHtml = (item.exibirBotaoQr && href)
+          ? `<button type="button" class="btn-qr" onclick="abrirQrCode(${index})" title="Gerar QR Code para celular">${iconeQrMini}<span>QR Code</span></button>`
+          : "";
+
+        return `
         <div class="card-item">
           <a ${linkProps} class="card-link-area">
-            <div class="card-icone">${item.icone}</div>
+            <div class="card-icone">${item.icone || ICONE_GENERICO}</div>
             <div class="card-textos">
-              <h3>${item.titulo}</h3>
-              <p>${item.subtitulo}</p>
+              <h3>${esc(item.titulo)}</h3>
+              <p>${esc(item.subtitulo)}</p>
             </div>
           </a>
           <div class="card-acoes">
             ${botaoQrHtml}
-            <a ${linkProps} class="card-seta" aria-label="Acessar ${item.titulo}">
+            <a ${linkProps} class="card-seta" aria-label="Acessar ${esc(item.titulo)}">
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                 <polyline points="9 18 15 12 9 6"></polyline>
               </svg>
             </a>
           </div>
-        </div>
-      `;
-    });
+        </div>`;
+      }).join("");
+    }
+
+    // Converte a resposta do painel (JSON) para o formato usado na renderização
+    function normalizarCartoesApi(dados) {
+      const icones = dados.icones || {};
+      return dados.cards.map(c => ({
+        titulo: c.titulo,
+        subtitulo: c.subtitulo,
+        link: c.link || "",
+        abrirModalCronograma: c.tipo === "cronograma",
+        exibirBotaoQr: !!c.exibirQr,
+        novaAba: c.novaAba !== false,
+        icone: icones[c.icone]
+          ? `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">${icones[c.icone]}</svg>`
+          : ICONE_GENERICO
+      }));
+    }
+
+    function lerCacheCartoes() {
+      try {
+        const bruto = localStorage.getItem(CHAVE_CACHE_CARTOES);
+        const dados = bruto ? JSON.parse(bruto) : null;
+        return (dados && dados.ok && Array.isArray(dados.cards)) ? dados : null;
+      } catch (e) { return null; }
+    }
+
+    function salvarCacheCartoes(dados) {
+      try { localStorage.setItem(CHAVE_CACHE_CARTOES, JSON.stringify(dados)); } catch (e) { /* sem armazenamento */ }
+    }
+
+    async function carregarCartoes() {
+      if (!URL_API_CARTOES) {
+        renderCartoes(CARTOES_PADRAO);
+        return;
+      }
+      grade.innerHTML = '<p class="cards-aviso">Carregando cartões…</p>';
+      try {
+        const controle = new AbortController();
+        const limite = setTimeout(() => controle.abort(), 10000);
+        const url = URL_API_CARTOES + (URL_API_CARTOES.indexOf("?") >= 0 ? "&" : "?") + "action=cards";
+        const resposta = await fetch(url, { signal: controle.signal, cache: "no-store" });
+        clearTimeout(limite);
+        if (!resposta.ok) throw new Error("HTTP " + resposta.status);
+        const dados = await resposta.json();
+        if (!dados || !dados.ok || !Array.isArray(dados.cards)) throw new Error("Resposta inválida");
+        salvarCacheCartoes(dados);
+        renderCartoes(normalizarCartoesApi(dados));
+      } catch (erro) {
+        const guardado = lerCacheCartoes();
+        renderCartoes(guardado ? normalizarCartoesApi(guardado) : CARTOES_PADRAO);
+      }
+    }
 
     // =========================================================================
     // 2. MOTOR DE IMPORTAÇÃO ONLINE VIA GOOGLE SHEETS (CSV)
@@ -1239,7 +1328,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     }
 
     function abrirQrCode(index) {
-      const item = CONFIG_CARTOES[index];
+      const item = CARTOES_ATUAIS[index];
       document.getElementById("modal-titulo").textContent = item.titulo;
       document.getElementById("modal-qr-img").src = gerarQrCodeSvg(item.link);
       abrirModal("modal-qr");
@@ -1265,14 +1354,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 
     // Inicia a sincronização com o Google Sheets ao carregar a página
     carregarCronograma();
-
-     if ('serviceWorker' in navigator) {
-    window.addEventListener('load', () => {
-      navigator.serviceWorker.register('./sw.js')
-        .then((reg) => console.log('Service Worker registrado:', reg.scope))
-        .catch((err) => console.error('Erro ao registrar Service Worker:', err));
-    });
-  }
+    carregarCartoes();
   </script>
 
 </body>
