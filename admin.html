@@ -9,8 +9,8 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="Painel Master">
   <link rel="manifest" href="./manifest-admin.json">
-  <link rel="icon" type="image/png" sizes="32x32" href="./icone-admin-32.png">
-  <link rel="apple-touch-icon" href="./icone-admin-180.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="./icones-admin/icone-admin-32.png">
+  <link rel="apple-touch-icon" href="./icones-admin/icone-admin-180.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
@@ -310,20 +310,16 @@
   <!-- ===================== TELA INICIAL ===================== -->
   <section id="tela-inicio" class="inicio-wrap" hidden>
     <div class="inicio-box">
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="132" height="132" class="inicio-icone" role="img" aria-label="Painel Master">
-  <defs>
-    <linearGradient id="fundoI" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1A3B66"/><stop offset="0.5" stop-color="#0F294A"/><stop offset="1" stop-color="#071933"/></linearGradient>
-    <linearGradient id="ouroI" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E8C85A"/><stop offset="1" stop-color="#C29F2C"/></linearGradient>
-  </defs>
-  <rect width="512" height="512" fill="url(#fundoI)"/>
-  <circle cx="256" cy="256" r="196" fill="none" stroke="#D4AF37" stroke-opacity=".25" stroke-width="4"/>
-  <path d="M256 92 L384 138 V256 C384 330 330 384 256 420 C182 384 128 330 128 256 V138 Z" fill="url(#ouroI)"/>
-  <path d="M256 124 L354 159 V256 C354 314 313 356 256 386 C199 356 158 314 158 256 V159 Z" fill="#0F294A"/>
-  <path d="M214 246 V224 a42 42 0 0 1 84 0 V246" fill="none" stroke="#D4AF37" stroke-width="16" stroke-linecap="round"/>
-  <rect x="198" y="242" width="116" height="84" rx="16" fill="url(#ouroI)"/>
-  <circle cx="256" cy="278" r="12" fill="#0F294A"/>
-  <rect x="250" y="282" width="12" height="26" rx="6" fill="#0F294A"/>
-</svg>
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="132" height="132" class="inicio-icone" role="img" aria-label="Painel Master"><defs>
+<linearGradient id="fI" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1F4478"/><stop offset=".55" stop-color="#0F294A"/><stop offset="1" stop-color="#061630"/></linearGradient>
+<linearGradient id="oI" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F0D36E"/><stop offset="1" stop-color="#C29F2C"/></linearGradient></defs>
+<rect width="512" height="512" fill="url(#fI)"/><rect x="104" y="104" width="140" height="140" rx="28" fill="url(#oI)"/>
+<rect x="268" y="104" width="140" height="140" rx="28" fill="url(#oI)"/>
+<rect x="104" y="268" width="140" height="140" rx="28" fill="url(#oI)"/>
+<rect x="272" y="272" width="132" height="132" rx="26" fill="none" stroke="#D4AF37" stroke-width="8" stroke-dasharray="16 14" stroke-linecap="round"/>
+<path d="M296 338 C320 306 356 306 380 338 C356 370 320 370 296 338 Z" fill="none" stroke="#F0D36E" stroke-width="8" stroke-linejoin="round"/>
+<circle cx="338" cy="338" r="10" fill="#F0D36E"/><path d="M300 380 L376 296" stroke="#F0D36E" stroke-width="9" stroke-linecap="round"/>
+<g fill="#0F294A" fill-opacity=".45"><rect x="128" y="196" width="92" height="12" rx="6"/><rect x="292" y="196" width="92" height="12" rx="6"/><rect x="128" y="360" width="92" height="12" rx="6"/></g></svg>
 
       <h1>Painel Master</h1>
       <div class="linha-ouro"></div>
@@ -489,7 +485,7 @@
     // Utilitários
     // ------------------------------------------------------------------
     // Endereço do Apps Script (/exec). Pode colar aqui OU digitar uma vez na tela de login.
-    var URL_API = "https://script.google.com/macros/s/AKfycbyslbHEy4VI7X-Lop6-62u_oFCAm3sp-5XEjHGLMvfILfezW0oho2Hc7renW_4oo3lZdg/exec";
+    var URL_API = "";
     function urlApi() {
       if (URL_API) return URL_API;
       try { return localStorage.getItem('portal_api_url') || ''; } catch (e) { return ''; }
