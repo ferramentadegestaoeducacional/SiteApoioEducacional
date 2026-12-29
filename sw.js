@@ -1,38 +1,19 @@
-const CACHE_NAME = 'portal-apoio-v1';
-const ASSETS_TO_CACHE = [
-  './',
-  './index.html',
-  './manifest.json',
-  './icon-192.png',
-  './logo-portal-512.png',
-  './apple-touch-icon.png',
-  './favicon-32.png'
-];
-
-self.addEventListener('install', (event) => {
-  event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => {
-      return cache.addAll(ASSETS_TO_CACHE);
-    })
-  );
-  self.skipWaiting();
+// Service worker simples: sempre tenta a rede primeiro; só usa a cópia salva se estiver offline.
+// Nunca guarda chamadas ao Apps Script (dados e login sempre ao vivo).
+var NOME = 'portal-apoio-v1';
+self.addEventListener('install', function () { self.skipWaiting(); });
+self.addEventListener('activate', function (e) {
+  e.waitUntil(caches.keys().then(function (ks) {
+    return Promise.all(ks.filter(function (k) { return k !== NOME; }).map(function (k) { return caches.delete(k); }));
+  }).then(function () { return self.clients.claim(); }));
 });
-
-self.addEventListener('activate', (event) => {
-  event.waitUntil(
-    caches.keys().then((keys) => {
-      return Promise.all(
-        keys
-          .filter((key) => key !== CACHE_NAME)
-          .map((key) => caches.delete(key))
-      );
-    })
-  );
-  self.clients.claim();
-});
-
-self.addEventListener('fetch', (event) => {
-  event.respondWith(
-    fetch(event.request).catch(() => caches.match(event.request))
-  );
+self.addEventListener('fetch', function (e) {
+  var req = e.request;
+  if (req.method !== 'GET') return;
+  var url = new URL(req.url);
+  if (url.origin !== self.location.origin) return;
+  e.respondWith(fetch(req).then(function (res) {
+    if (res && res.ok) { var c = res.clone(); caches.open(NOME).then(function (ca) { ca.put(req, c); }); }
+    return res;
+  }).catch(function () { return caches.match(req); }));
 });

@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Painel Master — Portal de Apoio</title>
+  <meta name="theme-color" content="#0F294A">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Painel Master">
+  <link rel="manifest" href="./manifest-admin.json">
+  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png">
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy-dark: #071933;
+      --navy: #0F294A;
+      --navy-light: #1A3B66;
+      --gold: #D4AF37;
+      --bg: #F4F6F9;
+      --card: #FFFFFF;
+      --text: #0F172A;
+      --muted: #64748B;
+      --border: #E2E8F0;
+      --ok: #065F46;
+      --ok-bg: #D1FAE5;
+      --off: #64748B;
+      --off-bg: #F1F5F9;
+      --danger: #B91C1C;
+      --danger-bg: #FEE2E2;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.45;
+    }
+    h1, h2, h3 { font-family: 'Plus Jakarta Sans', 'Inter', sans-serif; }
+    button { font-family: inherit; cursor: pointer; }
+    [hidden] { display: none !important; }
+
+    /* ---------- LOGIN ---------- */
+    .login-wrap {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: radial-gradient(circle at 20% 20%, var(--navy-light) 0%, var(--navy) 45%, var(--navy-dark) 100%);
+    }
+    .login-box {
+      width: 100%;
+      max-width: 380px;
+      background: #fff;
+      border-radius: 20px;
+      padding: 32px 28px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, .35);
+      border-top: 4px solid var(--gold);
+    }
+    .login-box h1 { font-size: 1.35rem; color: var(--navy); margin-bottom: 4px; }
+    .login-box p.sub { color: var(--muted); font-size: .9rem; margin-bottom: 22px; }
+
+    label { display: block; font-size: .82rem; font-weight: 600; color: #334155; margin: 14px 0 6px; }
+    input[type=text], input[type=password], input[type=url], select {
+      width: 100%;
+      padding: 11px 13px;
+      border: 1px solid #CBD5E1;
+      border-radius: 10px;
+      font: inherit;
+      font-size: .95rem;
+      background: #fff;
+      color: var(--text);
+    }
+    input:focus, select:focus, button:focus-visible {
+      outline: 3px solid rgba(212, 175, 55, .55);
+      outline-offset: 1px;
+      border-color: var(--gold);
+    }
+    input:disabled { background: #F1F5F9; color: #94A3B8; }
+    .hint { font-size: .78rem; color: var(--muted); margin-top: 5px; }
+
+    .btn {
+      border: 1px solid transparent;
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-size: .88rem;
+      font-weight: 600;
+      transition: background .15s, border-color .15s, opacity .15s;
+    }
+    .btn:disabled { opacity: .55; cursor: not-allowed; }
+    .btn-primary { background: var(--navy); color: #fff; }
+    .btn-primary:hover:not(:disabled) { background: var(--navy-light); }
+    .btn-gold { background: var(--gold); color: #1a1405; }
+    .btn-gold:hover:not(:disabled) { background: #c29f2c; }
+    .btn-ghost { background: #fff; color: var(--navy); border-color: #CBD5E1; }
+    .btn-ghost:hover:not(:disabled) { background: #F1F5F9; }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-danger:hover:not(:disabled) { background: #991B1B; }
+    .btn-block { width: 100%; margin-top: 22px; padding: 12px; }
+
+    .msg-erro {
+      margin-top: 14px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--danger-bg);
+      color: var(--danger);
+      font-size: .85rem;
+    }
+
+    /* ---------- BARRA SUPERIOR ---------- */
+    .topbar {
+      background: linear-gradient(90deg, var(--navy) 0%, var(--navy-dark) 100%);
+      color: #fff;
+      border-bottom: 3px solid var(--gold);
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .topbar h1 { font-size: 1.05rem; }
+    .topbar small { display: block; color: #CBD5E1; font-weight: 400; font-size: .78rem; font-family: 'Inter', sans-serif; }
+    .topbar .acoes { display: flex; gap: 8px; flex-wrap: wrap; }
+    .topbar .btn-ghost { background: rgba(255, 255, 255, .1); color: #fff; border-color: rgba(212, 175, 55, .5); }
+    .topbar .btn-ghost:hover:not(:disabled) { background: rgba(212, 175, 55, .2); }
+
+    main { max-width: 980px; margin: 0 auto; padding: 24px 16px 60px; }
+
+    .toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+    .toolbar h2 { font-size: 1.2rem; color: var(--navy); display: inline-block; border-bottom: 3px solid var(--gold); padding-bottom: 6px; }
+    .contagem { color: var(--muted); font-size: .85rem; margin-top: 8px; }
+    .toolbar .acoes { display: flex; gap: 8px; flex-wrap: wrap; }
+
+    /* ---------- LISTA ---------- */
+    .lista { display: flex; flex-direction: column; gap: 12px; }
+    .item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      display: grid;
+      grid-template-columns: 48px 1fr auto;
+      gap: 14px;
+      align-items: center;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, .04);
+    }
+    .item.oculto { background: #F8FAFC; }
+    .item.oculto .ico, .item.oculto .info { opacity: .55; }
+    .ico {
+      width: 48px; height: 48px;
+      border-radius: 12px;
+      background: #F1F5F9;
+      color: var(--navy);
+      display: grid; place-items: center;
+    }
+    .ico svg { width: 26px; height: 26px; stroke-width: 2; }
+    .info { min-width: 0; }
+    .info h3 { font-size: 1rem; color: var(--text); overflow-wrap: anywhere; }
+    .info p { color: var(--muted); font-size: .85rem; overflow-wrap: anywhere; }
+    .info .link {
+      font-size: .78rem; color: #475569; margin-top: 4px;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%;
+    }
+    .badges { display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap; }
+    .badge { font-size: .7rem; font-weight: 700; padding: 3px 9px; border-radius: 999px; }
+    .b-on { background: var(--ok-bg); color: var(--ok); }
+    .b-off { background: var(--off-bg); color: var(--off); }
+    .b-qr { background: #DBEAFE; color: #1E40AF; }
+    .b-cron { background: #FEF3C7; color: #92400E; }
+    .b-semlink { background: var(--danger-bg); color: var(--danger); }
+
+    .botoes { display: flex; flex-wrap: wrap; gap: 6px; justify-content: flex-end; max-width: 330px; }
+    .btn-mini {
+      background: #fff;
+      border: 1px solid #CBD5E1;
+      color: var(--navy);
+      border-radius: 9px;
+      padding: 7px 11px;
+      font-size: .8rem;
+      font-weight: 600;
+    }
+    .btn-mini:hover:not(:disabled) { background: #F1F5F9; }
+    .btn-mini:disabled { opacity: .4; cursor: not-allowed; }
+    .btn-mini.perigo { color: var(--danger); border-color: #FCA5A5; }
+    .btn-mini.perigo:hover:not(:disabled) { background: var(--danger-bg); }
+    .btn-mini.destaque { background: var(--navy); color: #fff; border-color: var(--navy); }
+    .btn-mini.destaque:hover:not(:disabled) { background: var(--navy-light); }
+
+    .vazio {
+      text-align: center; padding: 40px 16px; color: var(--muted);
+      background: #fff; border: 1px dashed #CBD5E1; border-radius: 14px;
+    }
+
+    /* ---------- MODAIS ---------- */
+    .overlay {
+      position: fixed; inset: 0;
+      background: rgba(7, 25, 51, .72);
+      display: flex; align-items: flex-start; justify-content: center;
+      padding: 20px 14px;
+      overflow-y: auto;
+      z-index: 50;
+    }
+    .modal {
+      background: #fff;
+      border-radius: 18px;
+      width: 100%;
+      max-width: 560px;
+      padding: 24px 22px;
+      margin: auto 0;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, .35);
+    }
+    .modal h2 { font-size: 1.15rem; color: var(--navy); margin-bottom: 4px; }
+    .modal .sub { color: var(--muted); font-size: .85rem; margin-bottom: 8px; }
+    .modal-botoes { display: flex; gap: 10px; justify-content: flex-end; margin-top: 22px; flex-wrap: wrap; }
+
+    .checks { margin-top: 16px; display: grid; gap: 10px; }
+    .check { display: flex; align-items: flex-start; gap: 10px; font-size: .9rem; font-weight: 500; color: var(--text); margin: 0; }
+    .check input { width: 18px; height: 18px; margin-top: 2px; accent-color: var(--navy); flex: none; }
+    .check small { display: block; color: var(--muted); font-weight: 400; font-size: .78rem; }
+
+    .icones {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(46px, 1fr));
+      gap: 8px;
+      margin-top: 4px;
+    }
+    .icone-op {
+      aspect-ratio: 1;
+      border: 1px solid #CBD5E1;
+      background: #fff;
+      border-radius: 10px;
+      color: var(--navy);
+      display: grid; place-items: center;
+    }
+    .icone-op svg { width: 22px; height: 22px; }
+    .icone-op:hover { background: #F1F5F9; }
+    .icone-op[aria-checked=true] { background: var(--navy); color: var(--gold); border-color: var(--navy); }
+
+    .preview-titulo { font-size: .78rem; font-weight: 600; color: #334155; margin: 18px 0 6px; }
+    .preview {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: #fff;
+      padding: 14px 16px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, .05);
+    }
+    .preview.apagado { opacity: .5; }
+    .preview .esq { display: flex; align-items: center; gap: 14px; min-width: 0; }
+    .preview .ico { width: 44px; height: 44px; }
+    .preview h3 { font-size: 1rem; overflow-wrap: anywhere; }
+    .preview p { color: var(--muted); font-size: .84rem; overflow-wrap: anywhere; }
+    .preview .dir { display: flex; align-items: center; gap: 8px; color: var(--navy); flex: none; }
+    .preview .qr {
+      background: #F1F5F9; border: 1px solid #E2E8F0; border-radius: 8px;
+      padding: 5px 9px; font-size: .75rem; font-weight: 600;
+    }
+
+    /* ---------- AVISO (toast) ---------- */
+    .toast {
+      position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%);
+      background: var(--navy); color: #fff;
+      padding: 11px 18px; border-radius: 12px;
+      font-size: .88rem; font-weight: 500;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, .3);
+      z-index: 100; max-width: calc(100% - 32px);
+      border-left: 4px solid var(--gold);
+    }
+    .toast.erro { background: var(--danger); border-left-color: #fff; }
+
+    @media (max-width: 640px) {
+      .item { grid-template-columns: 44px 1fr; }
+      .item .botoes { grid-column: 1 / -1; justify-content: flex-start; max-width: none; }
+      .ico { width: 44px; height: 44px; }
+      .toolbar .acoes { width: 100%; }
+      .toolbar .acoes .btn { flex: 1; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===================== LOGIN ===================== -->
+  <section id="tela-login" class="login-wrap" hidden>
+    <form class="login-box" id="form-login" autocomplete="on">
+      <h1>Painel Master</h1>
+      <p class="sub">Portal de Apoio — Censo Escolar &amp; Gestão Educacional</p>
+      <label for="login-usuario">Usuário</label>
+      <input type="text" id="login-usuario" name="username" autocomplete="username" required>
+      <div id="grupo-api" hidden>
+        <label for="login-api">Endereço do Apps Script (termina em /exec)</label>
+        <input type="url" id="login-api" placeholder="https://script.google.com/macros/s/…/exec" autocomplete="off">
+      </div>
+      <label for="login-senha">Senha</label>
+      <input type="password" id="login-senha" name="password" autocomplete="current-password" required>
+      <div id="login-erro" class="msg-erro" role="alert" hidden></div>
+      <button type="submit" class="btn btn-primary btn-block" id="btn-entrar">Entrar</button>
+    </form>
+  </section>
+
+  <!-- ===================== PAINEL ===================== -->
+  <section id="tela-painel" hidden>
+    <header class="topbar">
+      <h1>Painel Master <small id="top-usuario"></small></h1>
+      <div class="acoes">
+        <button type="button" class="btn btn-ghost" id="btn-senha">Trocar senha</button>
+        <button type="button" class="btn btn-ghost" id="btn-sair">Sair</button>
+      </div>
+    </header>
+
+    <main>
+      <div class="toolbar">
+        <div>
+          <h2>Cartões do site</h2>
+          <p class="contagem" id="contagem"></p>
+        </div>
+        <div class="acoes">
+          <button type="button" class="btn btn-ghost" id="btn-cron">Cronograma</button>
+          <button type="button" class="btn btn-ghost" id="btn-atualizar">Atualizar lista</button>
+          <button type="button" class="btn btn-gold" id="btn-novo">+ Novo cartão</button>
+        </div>
+      </div>
+      <div id="lista" class="lista"></div>
+    </main>
+  </section>
+
+  <!-- ===================== MODAL: CARTÃO ===================== -->
+  <div id="modal-cartao" class="overlay" hidden>
+    <form class="modal" id="form-cartao" role="dialog" aria-modal="true" aria-labelledby="cartao-titulo-modal">
+      <h2 id="cartao-titulo-modal">Novo cartão</h2>
+      <p class="sub">As mudanças aparecem no site assim que você salvar.</p>
+
+      <label for="f-titulo">Título</label>
+      <input type="text" id="f-titulo" maxlength="80" required>
+
+      <label for="f-subtitulo">Subtítulo (texto cinza abaixo do título)</label>
+      <input type="text" id="f-subtitulo" maxlength="140">
+
+      <label for="f-tipo">Ao clicar no cartão</label>
+      <select id="f-tipo">
+        <option value="link">Abrir um link</option>
+        <option value="cronograma">Abrir o cronograma do Censo (janela do próprio site)</option>
+      </select>
+
+      <div id="bloco-link">
+        <label for="f-link">Link de destino</label>
+        <input type="url" id="f-link" placeholder="https://exemplo.com.br/pagina" inputmode="url" autocomplete="off">
+        <p class="hint">Cole o endereço completo. Sem link, o cartão só pode ficar oculto.</p>
+      </div>
+
+      <label id="lbl-icones">Ícone</label>
+      <div class="icones" id="icones" role="radiogroup" aria-labelledby="lbl-icones"></div>
+
+      <div class="checks">
+        <label class="check"><input type="checkbox" id="f-ativo"><span>Visível no site<small>Desmarque para ocultar sem apagar.</small></span></label>
+        <label class="check" id="check-qr"><input type="checkbox" id="f-qr"><span>Mostrar botão “QR Code”<small>O QR é gerado automaticamente a partir do link.</small></span></label>
+        <label class="check" id="check-aba"><input type="checkbox" id="f-aba"><span>Abrir em nova aba</span></label>
+      </div>
+
+      <div class="preview-titulo">Pré-visualização</div>
+      <div class="preview" id="preview"></div>
+
+      <div id="cartao-erro" class="msg-erro" role="alert" hidden></div>
+      <div class="modal-botoes">
+        <button type="button" class="btn btn-ghost" id="btn-cancelar">Cancelar</button>
+        <button type="submit" class="btn btn-primary" id="btn-salvar">Salvar cartão</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- ===================== MODAL: CONFIRMAR EXCLUSÃO ===================== -->
+  <div id="modal-excluir" class="overlay" hidden>
+    <div class="modal" role="alertdialog" aria-modal="true" style="max-width:420px">
+      <h2>Excluir cartão?</h2>
+      <p class="sub" id="excluir-texto"></p>
+      <p class="hint">Se só quiser tirar do site por um tempo, use “Ocultar”: assim o cartão e o link continuam guardados.</p>
+      <div class="modal-botoes">
+        <button type="button" class="btn btn-ghost" id="btn-excluir-nao">Cancelar</button>
+        <button type="button" class="btn btn-danger" id="btn-excluir-sim">Excluir de vez</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== MODAL: CRONOGRAMA ===================== -->
+  <div id="modal-cron" class="overlay" hidden>
+    <form class="modal" id="form-cron" style="max-width:520px">
+      <h2>Cronograma do Censo Escolar</h2>
+      <p class="sub">Cole o link CSV da planilha Google (Arquivo ▸ Compartilhar ▸ Publicar na web ▸ formato CSV). A faixa de prazos do site passa a ler essa planilha automaticamente. Deixe em branco para usar o link padrão do site.</p>
+      <label for="c-csv">Link CSV publicado</label>
+      <input type="url" id="c-csv" placeholder="https://docs.google.com/spreadsheets/d/e/…/pub?output=csv" autocomplete="off">
+      <div id="cron-erro" class="msg-erro" role="alert" hidden></div>
+      <div class="modal-botoes">
+        <button type="button" class="btn btn-ghost" id="btn-cron-cancelar">Cancelar</button>
+        <button type="submit" class="btn btn-primary" id="btn-cron-salvar">Salvar</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- ===================== MODAL: TROCAR SENHA ===================== -->
+  <div id="modal-senha" class="overlay" hidden>
+    <form class="modal" id="form-senha" style="max-width:420px">
+      <h2>Trocar senha</h2>
+      <p class="sub">Depois de trocar, você entra de novo com a senha nova.</p>
+      <label for="s-atual">Senha atual</label>
+      <input type="password" id="s-atual" autocomplete="current-password" required>
+      <label for="s-nova">Nova senha (mínimo 8 caracteres)</label>
+      <input type="password" id="s-nova" autocomplete="new-password" minlength="8" required>
+      <label for="s-nova2">Repita a nova senha</label>
+      <input type="password" id="s-nova2" autocomplete="new-password" minlength="8" required>
+      <div id="senha-erro" class="msg-erro" role="alert" hidden></div>
+      <div class="modal-botoes">
+        <button type="button" class="btn btn-ghost" id="btn-senha-cancelar">Cancelar</button>
+        <button type="submit" class="btn btn-primary" id="btn-senha-salvar">Trocar senha</button>
+      </div>
+    </form>
+  </div>
+
+  <div id="toast" class="toast" role="status" hidden></div>
+
+  <script>
+    // ------------------------------------------------------------------
+    // Estado
+    // ------------------------------------------------------------------
+    var estado = { token: '', usuario: '', cartoes: [], icones: {}, editandoId: null, excluirId: null };
+    var $ = function (id) { return document.getElementById(id); };
+    // Foca o campo inicial sem roubar o foco de quem já começou a digitar.
+    function focarSeLivre(id) {
+      setTimeout(function () {
+        var el = $(id), ativo = document.activeElement;
+        if (el && (!ativo || ativo === document.body)) el.focus();
+      }, 50);
+    }
+
+    // ------------------------------------------------------------------
+    // Utilitários
+    // ------------------------------------------------------------------
+    // Endereço do Apps Script (/exec). Pode colar aqui OU digitar uma vez na tela de login.
+    var URL_API = "";
+    function urlApi() {
+      if (URL_API) return URL_API;
+      try { return localStorage.getItem('portal_api_url') || ''; } catch (e) { return ''; }
+    }
+    function chamar(nome) {
+      var args = Array.prototype.slice.call(arguments, 1);
+      // Dentro do Apps Script (compatibilidade): usa google.script.run
+      if (window.google && google.script && google.script.run && !urlApi()) {
+        return new Promise(function (resolve, reject) {
+          google.script.run.withSuccessHandler(resolve)
+            .withFailureHandler(function (e) { reject(e); })[nome].apply(null, args);
+        });
+      }
+      var url = urlApi();
+      if (!url) return Promise.reject(new Error('Informe o endereço do Apps Script (termina em /exec).'));
+      return fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' }, // evita pré-verificação CORS
+        body: JSON.stringify({ fn: nome, args: args }),
+        redirect: 'follow'
+      }).then(function (r) { return r.json(); }, function () {
+        throw new Error('Sem conexão com o servidor. Verifique a internet e o endereço do Apps Script.');
+      }).then(function (j) {
+        if (!j || !j.ok) throw new Error((j && j.erro) || 'Resposta inválida do servidor.');
+        return j.data;
+      });
+    }
+    function msgDe(e) {
+      var m = (e && e.message) ? e.message : String(e || 'Erro inesperado.');
+      return m.replace(/^Error:\s*/, '');
+    }
+    function guardarToken(t) { try { localStorage.setItem('portal_master_token', t || ''); } catch (e) { /* sem armazenamento */ } }
+    function lerToken() { try { return localStorage.getItem('portal_master_token') || ''; } catch (e) { return ''; } }
+
+    var toastTimer = null;
+    function aviso(texto, erro) {
+      var t = $('toast');
+      t.textContent = texto;
+      t.className = 'toast' + (erro ? ' erro' : '');
+      t.hidden = false;
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () { t.hidden = true; }, erro ? 6000 : 3000);
+    }
+    function mostrarErro(id, texto) {
+      var el = $(id);
+      el.textContent = texto || '';
+      el.hidden = !texto;
+    }
+    function svgIcone(chave) {
+      var inner = estado.icones[chave] || estado.icones.link || '';
+      return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + inner + '</svg>';
+    }
+    var SETA = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>';
+
+    function el(tag, classe, texto) {
+      var e = document.createElement(tag);
+      if (classe) e.className = classe;
+      if (texto != null) e.textContent = texto;
+      return e;
+    }
+
+    // ------------------------------------------------------------------
+    // Telas
+    // ------------------------------------------------------------------
+    function mostrarLogin() {
+      $('grupo-api').hidden = !!urlApi();
+      $('login-api').value = urlApi();
+      $('tela-painel').hidden = true;
+      $('tela-login').hidden = false;
+      $('login-senha').value = '';
+      focarSeLivre('login-usuario');
+    }
+    function entrarNoPainel(pacote) {
+      estado.token = pacote.token;
+      estado.usuario = pacote.usuario;
+      estado.icones = pacote.icones || {};
+      estado.cartoes = pacote.cartoes || [];
+      guardarToken(pacote.token);
+      $('top-usuario').textContent = 'Conectado como ' + pacote.usuario;
+      $('tela-login').hidden = true;
+      $('tela-painel').hidden = false;
+      desenharLista();
+    }
+    function sessaoExpirou(e) {
+      if (/Sess[aã]o expirada/i.test(msgDe(e))) {
+        estado.token = ''; guardarToken('');
+        mostrarLogin();
+        mostrarErro('login-erro', 'Sua sessão expirou. Entre novamente.');
+        return true;
+      }
+      return false;
+    }
+
+    // ------------------------------------------------------------------
+    // Lista de cartões
+    // ------------------------------------------------------------------
+    function desenharLista() {
+      var lista = $('lista');
+      lista.innerHTML = '';
+      var cartoes = estado.cartoes;
+      var visiveis = cartoes.filter(function (c) { return c.ativo; }).length;
+      $('contagem').textContent = cartoes.length
+        ? cartoes.length + ' cartão(ões): ' + visiveis + ' visível(is) e ' + (cartoes.length - visiveis) + ' oculto(s).'
+        : '';
+
+      if (!cartoes.length) {
+        var v = el('div', 'vazio', 'Nenhum cartão ainda. Clique em “+ Novo cartão” para criar o primeiro.');
+        lista.appendChild(v);
+        return;
+      }
+
+      cartoes.forEach(function (c, i) {
+        var item = el('div', 'item' + (c.ativo ? '' : ' oculto'));
+
+        var ico = el('div', 'ico');
+        ico.innerHTML = svgIcone(c.icone);
+        item.appendChild(ico);
+
+        var info = el('div', 'info');
+        info.appendChild(el('h3', null, c.titulo));
+        if (c.subtitulo) info.appendChild(el('p', null, c.subtitulo));
+        var l = el('div', 'link', c.tipo === 'cronograma' ? 'Abre o cronograma do Censo no próprio site' : (c.link || 'Sem link'));
+        if (c.tipo === 'link' && c.link) l.title = c.link;
+        info.appendChild(l);
+        var badges = el('div', 'badges');
+        badges.appendChild(el('span', 'badge ' + (c.ativo ? 'b-on' : 'b-off'), c.ativo ? 'Visível no site' : 'Oculto'));
+        if (c.tipo === 'cronograma') badges.appendChild(el('span', 'badge b-cron', 'Cronograma'));
+        if (c.exibirQr) badges.appendChild(el('span', 'badge b-qr', 'QR Code'));
+        if (c.tipo === 'link' && !c.link) badges.appendChild(el('span', 'badge b-semlink', 'Falta o link'));
+        info.appendChild(badges);
+        item.appendChild(info);
+
+        var botoes = el('div', 'botoes');
+        botoes.appendChild(botao('↑', 'Mover para cima', function () { mover(c.id, 'cima'); }, i === 0));
+        botoes.appendChild(botao('↓', 'Mover para baixo', function () { mover(c.id, 'baixo'); }, i === cartoes.length - 1));
+        botoes.appendChild(botao(c.ativo ? 'Ocultar' : 'Mostrar', null, function () { alternar(c.id, !c.ativo); }));
+        var b = botao('Editar', null, function () { abrirFormulario(c); });
+        b.className += ' destaque';
+        botoes.appendChild(b);
+        var x = botao('Excluir', null, function () { pedirExclusao(c); });
+        x.className += ' perigo';
+        botoes.appendChild(x);
+        item.appendChild(botoes);
+
+        lista.appendChild(item);
+      });
+    }
+    function botao(texto, titulo, fn, desabilitado) {
+      var b = el('button', 'btn-mini', texto);
+      b.type = 'button';
+      if (titulo) { b.title = titulo; b.setAttribute('aria-label', titulo); }
+      b.disabled = !!desabilitado;
+      b.addEventListener('click', function () { if (!b.disabled) fn(b); });
+      return b;
+    }
+
+    function aplicar(res, texto) {
+      estado.cartoes = res.cartoes || estado.cartoes;
+      desenharLista();
+      if (texto) aviso(texto);
+    }
+    function falha(e) {
+      if (sessaoExpirou(e)) return;
+      aviso(msgDe(e), true);
+    }
+    function ocupar(on) {
+      document.querySelectorAll('.btn-mini, #btn-novo, #btn-atualizar').forEach(function (b) { b.disabled = on; });
+    }
+    function executar(promessa, textoOk) {
+      ocupar(true);
+      return promessa.then(function (res) { aplicar(res, textoOk); }).catch(falha).then(function () {
+        // redesenha para reabilitar os botões (mesmo depois de um erro)
+        if (estado.token) desenharLista();
+        $('btn-novo').disabled = false; $('btn-atualizar').disabled = false;
+      });
+    }
+
+    function mover(id, dir) { executar(chamar('apiMover', estado.token, id, dir)); }
+    function alternar(id, ativo) {
+      executar(chamar('apiAlternar', estado.token, id, ativo), ativo ? 'Cartão agora está visível no site.' : 'Cartão ocultado do site.');
+    }
+    function atualizarLista() { executar(chamar('apiListar', estado.token), 'Lista atualizada.'); }
+
+    // ------------------------------------------------------------------
+    // Formulário (criar / editar)
+    // ------------------------------------------------------------------
+    var formIcone = 'link';
+
+    function desenharSeletorIcones() {
+      var box = $('icones');
+      box.innerHTML = '';
+      Object.keys(estado.icones).forEach(function (chave) {
+        var b = el('button', 'icone-op');
+        b.type = 'button';
+        b.setAttribute('role', 'radio');
+        b.setAttribute('aria-checked', chave === formIcone ? 'true' : 'false');
+        b.title = chave;
+        b.setAttribute('aria-label', 'Ícone ' + chave);
+        b.innerHTML = svgIcone(chave);
+        b.addEventListener('click', function () {
+          formIcone = chave;
+          desenharSeletorIcones();
+          atualizarPreview();
+        });
+        box.appendChild(b);
+      });
+    }
+
+    function abrirFormulario(c) {
+      estado.editandoId = c ? c.id : null;
+      $('cartao-titulo-modal').textContent = c ? 'Editar cartão' : 'Novo cartão';
+      $('f-titulo').value = c ? c.titulo : '';
+      $('f-subtitulo').value = c ? c.subtitulo : '';
+      $('f-tipo').value = c ? c.tipo : 'link';
+      $('f-link').value = c ? c.link : '';
+      $('f-ativo').checked = c ? !!c.ativo : true;
+      $('f-qr').checked = c ? !!c.exibirQr : false;
+      $('f-aba').checked = c ? c.novaAba !== false : true;
+      formIcone = c && estado.icones[c.icone] ? c.icone : 'link';
+      mostrarErro('cartao-erro', '');
+      desenharSeletorIcones();
+      ajustarCamposPorTipo();
+      atualizarPreview();
+      $('modal-cartao').hidden = false;
+      $('btn-salvar').disabled = false;
+      focarSeLivre('f-titulo');
+    }
+    function fecharFormulario() { $('modal-cartao').hidden = true; }
+
+    function ajustarCamposPorTipo() {
+      var link = $('f-tipo').value === 'link';
+      $('bloco-link').hidden = !link;
+      $('check-qr').hidden = !link;
+      $('check-aba').hidden = !link;
+    }
+
+    function atualizarPreview() {
+      var p = $('preview');
+      var tipoLink = $('f-tipo').value === 'link';
+      p.className = 'preview' + ($('f-ativo').checked ? '' : ' apagado');
+      p.innerHTML = '';
+      var esq = el('div', 'esq');
+      var ico = el('div', 'ico');
+      ico.innerHTML = svgIcone(formIcone);
+      esq.appendChild(ico);
+      var t = el('div');
+      t.appendChild(el('h3', null, $('f-titulo').value.trim() || 'Título do cartão'));
+      t.appendChild(el('p', null, $('f-subtitulo').value.trim()));
+      esq.appendChild(t);
+      p.appendChild(esq);
+      var dir = el('div', 'dir');
+      if (tipoLink && $('f-qr').checked) dir.appendChild(el('span', 'qr', 'QR Code'));
+      var seta = el('span'); seta.innerHTML = SETA;
+      dir.appendChild(seta);
+      p.appendChild(dir);
+    }
+
+    function salvarCartao(ev) {
+      ev.preventDefault();
+      mostrarErro('cartao-erro', '');
+      var dados = {
+        id: estado.editandoId,
+        titulo: $('f-titulo').value,
+        subtitulo: $('f-subtitulo').value,
+        tipo: $('f-tipo').value,
+        link: $('f-link').value,
+        icone: formIcone,
+        ativo: $('f-ativo').checked,
+        exibirQr: $('f-qr').checked,
+        novaAba: $('f-aba').checked
+      };
+      var b = $('btn-salvar');
+      b.disabled = true; b.textContent = 'Salvando…';
+      chamar('apiSalvar', estado.token, dados).then(function (res) {
+        fecharFormulario();
+        aplicar(res, estado.editandoId ? 'Cartão atualizado.' : 'Cartão criado.');
+      }).catch(function (e) {
+        if (sessaoExpirou(e)) { fecharFormulario(); return; }
+        mostrarErro('cartao-erro', msgDe(e));
+      }).then(function () { b.disabled = false; b.textContent = 'Salvar cartão'; });
+    }
+
+    // ------------------------------------------------------------------
+    // Exclusão
+    // ------------------------------------------------------------------
+    function pedirExclusao(c) {
+      estado.excluirId = c.id;
+      $('excluir-texto').textContent = 'O cartão “' + c.titulo + '” será apagado definitivamente.';
+      $('modal-excluir').hidden = false;
+      $('btn-excluir-nao').focus();
+    }
+    function confirmarExclusao() {
+      var id = estado.excluirId;
+      $('modal-excluir').hidden = true;
+      if (!id) return;
+      executar(chamar('apiExcluir', estado.token, id), 'Cartão excluído.');
+    }
+
+    // ------------------------------------------------------------------
+    // Senha, login e sair
+    // ------------------------------------------------------------------
+    function trocarSenha(ev) {
+      ev.preventDefault();
+      mostrarErro('senha-erro', '');
+      if ($('s-nova').value !== $('s-nova2').value) { mostrarErro('senha-erro', 'A confirmação não é igual à nova senha.'); return; }
+      var b = $('btn-senha-salvar'); b.disabled = true;
+      chamar('apiTrocarSenha', estado.token, $('s-atual').value, $('s-nova').value).then(function () {
+        $('modal-senha').hidden = true;
+        estado.token = ''; guardarToken('');
+        mostrarLogin();
+        mostrarErro('login-erro', '');
+        aviso('Senha alterada. Entre novamente com a senha nova.');
+      }).catch(function (e) {
+        if (sessaoExpirou(e)) { $('modal-senha').hidden = true; return; }
+        mostrarErro('senha-erro', msgDe(e));
+      }).then(function () { b.disabled = false; });
+    }
+
+    function abrirCron() {
+      mostrarErro('cron-erro', '');
+      $('c-csv').value = '';
+      $('modal-cron').hidden = false;
+      chamar('apiLerConfig', estado.token).then(function (r) { $('c-csv').value = r.cronogramaCsv || ''; })
+        .catch(function (e) { if (sessaoExpirou(e)) { $('modal-cron').hidden = true; return; } mostrarErro('cron-erro', msgDe(e)); });
+    }
+    function salvarCron(ev) {
+      ev.preventDefault();
+      mostrarErro('cron-erro', '');
+      var b = $('btn-cron-salvar'); b.disabled = true;
+      chamar('apiSalvarConfig', estado.token, $('c-csv').value).then(function (r) {
+        $('modal-cron').hidden = true;
+        aviso(r.cronogramaCsv ? 'Link do cronograma salvo.' : 'Link removido: o site usa o link padrão.');
+      }).catch(function (e) {
+        if (sessaoExpirou(e)) { $('modal-cron').hidden = true; return; }
+        mostrarErro('cron-erro', msgDe(e));
+      }).then(function () { b.disabled = false; });
+    }
+
+    function entrar(ev) {
+      ev.preventDefault();
+      mostrarErro('login-erro', '');
+      if (!URL_API) {
+        var informado = $('login-api').value.trim();
+        if (informado) {
+          if (!/^https:\/\/script\.google\.com\/[^\s]+\/exec$/i.test(informado)) { mostrarErro('login-erro', 'O endereço deve começar com https://script.google.com/ e terminar com /exec.'); return; }
+          try { localStorage.setItem('portal_api_url', informado); } catch (e) { /* sem armazenamento */ }
+        }
+      }
+      var b = $('btn-entrar');
+      b.disabled = true; b.textContent = 'Entrando…';
+      chamar('apiLogin', $('login-usuario').value, $('login-senha').value).then(function (pacote) {
+        $('login-senha').value = '';
+        entrarNoPainel(pacote);
+      }).catch(function (e) {
+        mostrarErro('login-erro', msgDe(e));
+      }).then(function () { b.disabled = false; b.textContent = 'Entrar'; });
+    }
+
+    function sair() {
+      var t = estado.token;
+      estado.token = ''; guardarToken('');
+      chamar('apiSair', t).catch(function () { /* sem problema */ });
+      mostrarLogin();
+    }
+
+    // ------------------------------------------------------------------
+    // Eventos
+    // ------------------------------------------------------------------
+    $('form-login').addEventListener('submit', entrar);
+    $('btn-sair').addEventListener('click', sair);
+    $('btn-novo').addEventListener('click', function () { abrirFormulario(null); });
+    $('btn-atualizar').addEventListener('click', atualizarLista);
+    $('form-cartao').addEventListener('submit', salvarCartao);
+    $('btn-cancelar').addEventListener('click', fecharFormulario);
+    $('f-tipo').addEventListener('change', function () { ajustarCamposPorTipo(); atualizarPreview(); });
+    ['f-titulo', 'f-subtitulo', 'f-ativo', 'f-qr'].forEach(function (id) {
+      $(id).addEventListener('input', atualizarPreview);
+      $(id).addEventListener('change', atualizarPreview);
+    });
+    $('btn-excluir-nao').addEventListener('click', function () { $('modal-excluir').hidden = true; });
+    $('btn-excluir-sim').addEventListener('click', confirmarExclusao);
+    $('btn-senha').addEventListener('click', function () {
+      $('s-atual').value = ''; $('s-nova').value = ''; $('s-nova2').value = '';
+      mostrarErro('senha-erro', '');
+      $('modal-senha').hidden = false;
+      focarSeLivre('s-atual');
+    });
+    $('btn-cron').addEventListener('click', abrirCron);
+    $('btn-cron-cancelar').addEventListener('click', function () { $('modal-cron').hidden = true; });
+    $('form-cron').addEventListener('submit', salvarCron);
+    $('btn-senha-cancelar').addEventListener('click', function () { $('modal-senha').hidden = true; });
+    $('form-senha').addEventListener('submit', trocarSenha);
+    document.addEventListener('keydown', function (e) {
+      if (e.key !== 'Escape') return;
+      $('modal-cartao').hidden = true;
+      $('modal-excluir').hidden = true;
+      $('modal-senha').hidden = true;
+      $('modal-cron').hidden = true;
+    });
+
+    // ------------------------------------------------------------------
+    // Início: tenta reaproveitar a sessão desta aba
+    // ------------------------------------------------------------------
+    (function iniciar() {
+      var t = lerToken();
+      if (!t || !urlApi()) { mostrarLogin(); return; }
+      chamar('apiSessao', t).then(entrarNoPainel).catch(function () { guardarToken(''); mostrarLogin(); });
+    })();
+      if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
+      navigator.serviceWorker.register('./sw.js').catch(function () { /* instalação continua possível sem isso */ });
+    }
+  </script>
+</body>
+</html>
