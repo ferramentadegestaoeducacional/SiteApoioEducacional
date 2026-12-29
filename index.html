@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Portal de Apoio — Censo Escolar & Gestão Educacional</title>
   <!-- Ícones do Navegador e Dispositivos Apple -->
-  <link rel="icon" href="./favicon-32.png" type="image/png">
-  <link rel="apple-touch-icon" href="./apple-touch-icon.png">
+  <link rel="icon" href="./icones-site/icone-site-32.png" type="image/png">
+  <link rel="apple-touch-icon" href="./icones-site/icone-site-180.png">
 
   <!-- Configuração PWA (Instalar na Tela Inicial) -->
   <link rel="manifest" href="./manifest.json">
@@ -787,7 +787,7 @@
         <img src="./logo-portal-512.png" alt="Portal de Apoio — Censo Escolar & Gestão Educacional">
       </div>
 
-      <button type="button" class="btn-instalar-app" onclick="abrirModal('modal-instalar')">
+      <button type="button" class="btn-instalar-app" onclick="instalarApp()">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect>
           <line x1="12" y1="18" x2="12.01" y2="18"></line>
@@ -875,6 +875,14 @@
             <li>Toque em Adicionar no canto superior direito.</li>
           </ol>
         </div>
+        <div class="install-card">
+          <h4>💻 Computador (Chrome ou Edge)</h4>
+          <ol>
+            <li>Clique no ícone de instalar (monitor com seta) no fim da barra de endereço.</li>
+            <li>Ou abra o menu (⋮) e escolha "Instalar Portal de Apoio".</li>
+            <li>Confirme em Instalar. O ícone aparece na área de trabalho.</li>
+          </ol>
+        </div>
       </div>
       <button type="button" class="btn-modal-fechar" onclick="fecharModais()">Entendi</button>
     </div>
@@ -907,7 +915,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     //
     // Se a URL ficar vazia (""), ou se o painel estiver fora do ar, o site usa
     // a lista CARTOES_PADRAO logo abaixo (lista de segurança).
-    const URL_API_CARTOES = "https://script.google.com/macros/s/AKfycbyslbHEy4VI7X-Lop6-62u_oFCAm3sp-5XEjHGLMvfILfezW0oho2Hc7renW_4oo3lZdg/exec";   // <-- COLE AQUI a URL do app da web (…/exec)
+    const URL_API_CARTOES = "";   // <-- COLE AQUI a URL do app da web (…/exec)
 
     // Atalho: abrir o site com #admin no final leva ao login do painel master.
     if (location.hash === "#admin") {
@@ -1335,6 +1343,23 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       document.getElementById("modal-titulo").textContent = item.titulo;
       document.getElementById("modal-qr-img").src = gerarQrCodeSvg(item.link);
       abrirModal("modal-qr");
+    }
+
+    // Instalação como aplicativo: usa o aviso nativo quando o navegador oferece; senão mostra o passo a passo.
+    let PEDIDO_INSTALAR = null;
+    window.addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); PEDIDO_INSTALAR = e; });
+    window.addEventListener("appinstalled", function () { PEDIDO_INSTALAR = null; });
+    function instalarApp() {
+      if (PEDIDO_INSTALAR) {
+        const pedido = PEDIDO_INSTALAR;
+        PEDIDO_INSTALAR = null;
+        pedido.prompt();
+        return;
+      }
+      abrirModal("modal-instalar");
+    }
+    if ("serviceWorker" in navigator && location.protocol.indexOf("http") === 0) {
+      navigator.serviceWorker.register("./sw.js").catch(function () { /* instalação continua possível */ });
     }
 
     function abrirModal(id) {
