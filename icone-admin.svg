@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="fundo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1A3B66"/><stop offset="0.55" stop-color="#0F294A"/><stop offset="1" stop-color="#071933"/></linearGradient>
+    <linearGradient id="ouro" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EBCB62"/><stop offset="1" stop-color="#C29F2C"/></linearGradient>
+  </defs>
+  <rect width="512" height="512" fill="url(#fundo)"/>
+  <!-- cartões empilhados -->
+  <rect x="120" y="150" width="272" height="170" rx="26" fill="#1A3B66" stroke="#D4AF37" stroke-opacity=".45" stroke-width="5" transform="rotate(-9 256 235)"/>
+  <rect x="120" y="170" width="272" height="170" rx="26" fill="#14325A" stroke="#D4AF37" stroke-opacity=".75" stroke-width="5" transform="rotate(-4 256 255)"/>
+  <rect x="120" y="190" width="272" height="170" rx="26" fill="url(#ouro)"/>
+  <!-- coroa (master) -->
+  <path d="M196 274 L204 222 L230 248 L256 212 L282 248 L308 222 L316 274 Z" fill="#0F294A"/>
+  <rect x="196" y="280" width="120" height="14" rx="7" fill="#0F294A"/>
+  <circle cx="204" cy="218" r="8" fill="#0F294A"/><circle cx="256" cy="207" r="9" fill="#0F294A"/><circle cx="308" cy="218" r="8" fill="#0F294A"/>
+  <!-- linhas do cartão -->
+  <rect x="164" y="318" width="184" height="14" rx="7" fill="#0F294A" fill-opacity=".55"/>
+  <rect x="204" y="340" width="104" height="10" rx="5" fill="#0F294A" fill-opacity=".35"/>
+</svg>
