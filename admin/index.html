@@ -5,81 +5,90 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>Painel Master — Portal de Apoio</title>
 
-  <link rel="manifest" href="./manifest.json">
+  <!-- Ícone SVG Exclusivo na Aba do Navegador -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://w3.org' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230F294A'/%3E%3Cpath d='M32 10L14 18v14c0 11.5 7.7 22.2 18 25 10.3-2.8 18-13.5 18-25V18L32 10z' fill='none' stroke='%23D4AF37' stroke-width='4' stroke-linejoin='round'/%3E%3Crect x='24' y='25' width='6' height='6' rx='1.5' fill='%23FFFFFF'/%3E%3Crect x='34' y='25' width='6' height='6' rx='1.5' fill='%23D4AF37'/%3E%3Crect x='24' y='35' width='6' height='6' rx='1.5' fill='%23D4AF37'/%3E%3Crect x='34' y='35' width='6' height='6' rx='1.5' fill='%23FFFFFF'/%3E%3C/svg%3E">
+
+  <!-- Manifesto isolado do App Admin -->
+  <link rel="manifest" href="manifest.json">
   <meta name="theme-color" content="#0F294A">
+  <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Painel Master">
-
-  <!-- Ícone SVG Exclusivo na Aba do Navegador -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://w3.org' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230F294A'/%3E%3Cpath d='M32 10L14 18v14c0 11.5 7.7 22.2 18 25 10.3-2.8 18-13.5 18-25V18L32 10z' fill='none' stroke='%23D4AF37' stroke-width='4' stroke-linejoin='round'/%3E%3Crect x='24' y='25' width='6' height='6' rx='1.5' fill='%23FFFFFF'/%3E%3Crect x='34' y='25' width='6' height='6' rx='1.5' fill='%23D4AF37'/%3E%3Crect x='24' y='35' width='6' height='6' rx='1.5' fill='%23D4AF37'/%3E%3Crect x='34' y='35' width='6' height='6' rx='1.5' fill='%23FFFFFF'/%3E%3C/svg%3E">
 
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html, body {
       width: 100%;
       height: 100%;
-      background-color: #0F294A;
-      font-family: system-ui, -apple-system, sans-serif;
       overflow: hidden;
+      background-color: #071933;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
     }
-    .tela-carregando {
+    #splash-screen {
       position: fixed;
       inset: 0;
+      z-index: 9999;
+      background: radial-gradient(circle at 50% 45%, rgba(26,59,102,0.55) 0%, rgba(15,41,74,0.96) 65%, #071933 100%), #071933;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      background: radial-gradient(circle at 20% 20%, #1A3B66 0%, #0F294A 50%, #071933 100%);
-      color: #FFFFFF;
-      gap: 16px;
-      z-index: 10;
-      transition: opacity 0.3s ease;
+      padding: 24px;
+      text-align: center;
+      transition: opacity 0.6s ease, visibility 0.6s ease;
     }
-    .tela-carregando.oculto {
+    #splash-screen.oculto {
       opacity: 0;
+      visibility: hidden;
       pointer-events: none;
     }
-    .spinner {
-      width: 42px;
-      height: 42px;
-      border: 4px solid rgba(212, 175, 55, 0.25);
-      border-top-color: #D4AF37;
-      border-radius: 50%;
-      animation: girar 0.8s linear infinite;
-    }
-    @keyframes girar { to { transform: rotate(360deg); } }
     iframe {
+      position: fixed;
+      inset: 0;
       width: 100%;
       height: 100%;
       border: none;
+      z-index: 1;
+      background-color: #071933;
       display: block;
     }
+    @keyframes pulseBoot { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.03); } }
+    @keyframes loadBarBoot { 0% { transform: translateX(-100%); } 100% { transform: translateX(240%); } }
   </style>
 </head>
 <body>
 
-  <div id="loader" class="tela-carregando">
-    <svg width="64" height="64" viewBox="0 0 64 64">
-      <rect width="64" height="64" rx="16" fill="#071933" stroke="#D4AF37" stroke-width="2"/>
-      <path d="M32 12L16 19v13c0 10.5 7 20.2 16 22.8 9-2.6 16-12.3 16-22.8V19L32 12z" fill="none" stroke="#D4AF37" stroke-width="3.5" stroke-linejoin="round"/>
-      <rect x="24" y="25" width="6" height="6" rx="1.5" fill="#FFFFFF"/>
-      <rect x="34" y="25" width="6" height="6" rx="1.5" fill="#D4AF37"/>
-      <rect x="24" y="35" width="6" height="6" rx="1.5" fill="#D4AF37"/>
-      <rect x="34" y="35" width="6" height="6" rx="1.5" fill="#FFFFFF"/>
-    </svg>
-    <div class="spinner"></div>
-    <p style="font-size: 0.95rem; color: #E2E8F0;">Conectando ao Painel Master...</p>
+  <!-- Tela inicial única até o login estar pronto -->
+  <div id="splash-screen">
+    <div style="width:104px;height:104px;padding:12px;margin-bottom:20px;border-radius:26px;background:rgba(255,255,255,0.06);border:1px solid rgba(212,175,55,0.35);box-shadow:0 14px 34px rgba(2,10,28,0.65);display:flex;align-items:center;justify-content:center;animation:pulseBoot 2.2s infinite ease-in-out">
+      <svg viewBox="0 0 64 64" style="width:100%;height:100%;display:block">
+        <rect width="64" height="64" rx="16" fill="#0F294A"/>
+        <path d="M32 10L14 18v14c0 11.5 7.7 22.2 18 25 10.3-2.8 18-13.5 18-25V18L32 10z" fill="none" stroke="#D4AF37" stroke-width="4" stroke-linejoin="round"/>
+        <rect x="24" y="25" width="6" height="6" rx="1.5" fill="#FFFFFF"/>
+        <rect x="34" y="25" width="6" height="6" rx="1.5" fill="#D4AF37"/>
+        <rect x="24" y="35" width="6" height="6" rx="1.5" fill="#D4AF37"/>
+        <rect x="34" y="35" width="6" height="6" rx="1.5" fill="#FFFFFF"/>
+      </svg>
+    </div>
+    <span style="font-size:10.5px;font-weight:700;letter-spacing:0.6px;text-transform:uppercase;color:#FCD34D;background:rgba(212,175,55,0.16);border:1px solid rgba(212,175,55,0.35);padding:4px 12px;border-radius:999px;margin-bottom:14px">Administração &amp; Gestão</span>
+    <h1 style="color:#FFFFFF;font-size:21px;font-weight:600;margin:0 0 6px">Painel Master</h1>
+    <p style="color:#E2E8F0;font-size:13.5px;font-weight:500;margin:0 0 22px">Portal de Apoio • Censo Escolar &amp; Gestão Educacional</p>
+    <div style="width:200px;height:4px;background:rgba(212,175,55,0.2);border-radius:999px;overflow:hidden;margin-bottom:10px">
+      <div style="width:45%;height:100%;background:linear-gradient(90deg,#D4AF37,#FDE68A);border-radius:999px;animation:loadBarBoot 1.6s infinite ease-in-out"></div>
+    </div>
+    <span style="color:#CBD5E1;font-size:12.5px">Carregando sistema...</span>
   </div>
 
   <iframe
     id="app-frame"
     src="https://script.google.com/macros/s/AKfycbzNCasMUjiwyQuq7tASefLbr-JcjJ8yyJfBKOJJ1RGxXPVkWVIUzWRruFyl31AzPx23/exec?page=admin"
-    allow="clipboard-write"
-    onload="document.getElementById('loader').classList.add('oculto')">
+    allow="fullscreen; clipboard-read; clipboard-write"
+    title="Painel Master — Portal de Apoio">
   </iframe>
 
   <script>
+    // Gera ícone PNG 512x512 dinamicamente para iPhone/iPad (Apple Touch Icon)
     (function gerarIconeApple() {
       var svg = '<svg xmlns="http://w3.org" width="512" height="512" viewBox="0 0 64 64">' +
         '<rect width="64" height="64" fill="#0F294A"/>' +
@@ -96,11 +105,31 @@
         c.getContext('2d').drawImage(img, 0, 0, 512, 512);
         var link = document.createElement('link');
         link.rel = 'apple-touch-icon';
+        link.sizes = '180x180';
         link.href = c.toDataURL('image/png');
         document.head.appendChild(link);
       };
       img.src = 'data:image/svg+xml;base64,' + btoa(svg);
     })();
+
+    const splash = document.getElementById('splash-screen');
+    const iframe = document.getElementById('app-frame');
+    let ocultado = false;
+
+    function abrirLogin() {
+      if (ocultado) return;
+      ocultado = true;
+      splash.classList.add('oculto');
+    }
+
+    // Aguarda 1.8s após o carregamento do iframe para o login já estar montado
+    iframe.addEventListener('load', () => {
+      setTimeout(abrirLogin, 1800);
+    });
+
+    // Segurança: abre automaticamente em no máximo 7 segundos
+    setTimeout(abrirLogin, 7000);
   </script>
+
 </body>
 </html>
